@@ -53,7 +53,11 @@ interface WebTransportDatagramDuplexStream {
 interface WebTransportDatagramsWritable extends=WritableStream<BufferSource>
 
 // transferable only on WebKit as of 2026-03
-interface WebTransportReceiveStream extends=ReadableStream<Uint8Array<ArrayBuffer>> transferable=#false
+interface WebTransportReceiveStream transferable=#false {
+  extends {
+    type Uint8Array
+  }
+}
 interface WebTransportSendStream extends=WritableStream<BufferSource> transferable=#false {
   // No implementation as of 2026-03.
   // This one overrides the inherited getWriter and BCD doesn't have data about inheritance.

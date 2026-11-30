@@ -14242,7 +14242,7 @@ declare var WebTransportError: {
  *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportReceiveStream)
  */
-interface WebTransportReceiveStream extends ReadableStream<Uint8Array<ArrayBuffer>> {
+interface WebTransportReceiveStream extends ReadableStream<Uint8Array> {
     /**
      * The **`getStats()`** method of the WebTransportReceiveStream interface asynchronously returns an object containing statistics for the current stream.
      *
