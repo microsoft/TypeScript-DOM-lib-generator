@@ -229,10 +229,21 @@ function handleMixinAndInterfaces(
   let method: Record<string, DeepPartial<OverridableMethod>> = {};
   let constructor: DeepPartial<OverridableMethod> | undefined;
   let typeParameters = {};
+  let extendsObject = {};
   const includes: string[] = [];
 
   for (const child of node.children) {
     switch (child.name) {
+      case "extends": {
+        if (node.properties?.extends !== undefined) {
+          throw new Error("extends node can't coexist with extends property");
+        }
+        extendsObject = {
+          ...optionalMember("extends", "string", child.values[0]),
+          extendsSubtype: child.children.map(handleSingleTypeNode),
+        };
+        break;
+      }
       case "event":
         event.push(handleEvent(child));
         break;
@@ -287,6 +298,7 @@ function handleMixinAndInterfaces(
     ...optionalNestedMember("methods", method, { method }),
     ...optionalNestedMember("implements", includes, includes),
     ...optionalMember("extends", "string", node.properties?.extends),
+    ...extendsObject,
     ...optionalMember("overrideThis", "string", node.properties?.overrideThis),
     ...optionalMember("forward", "string", node.properties?.forward),
     ...optionalMember(

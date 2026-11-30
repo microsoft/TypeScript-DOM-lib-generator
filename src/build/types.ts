@@ -151,6 +151,8 @@ export interface Interface {
   mixin?: boolean;
   namespace?: boolean;
   extends?: string;
+  // type arguments for "extends", converted like any other type
+  extendsSubtype?: Typed[];
   // forward the interface members to another, while keeping the current name.
   forward?: string;
   // "extends" for the original interface, in case `forward: true`.

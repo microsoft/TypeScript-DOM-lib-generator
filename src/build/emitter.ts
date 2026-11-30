@@ -1364,10 +1364,23 @@ export function emitWebIdl(
       `interface ${getNameWithTypeParameters(i.typeParameters, processedIName)}`,
     );
 
+    function processBaseExtends(iName: string) {
+      const typeArguments = arrayify(i.extendsSubtype)
+        .map(convertDomTypeToTsType)
+        .join(", ");
+      const base = processExtends(iName);
+      return typeArguments ? `${base}<${typeArguments}>` : base;
+    }
+
     const finalExtends = [i.extends || "Object"]
-      .concat(getImplementList(i.name).map(processMixinName))
       .filter((i) => i !== "Object")
-      .map(processExtends);
+      .map(processBaseExtends)
+      .concat(
+        getImplementList(i.name)
+          .map(processMixinName)
+          .filter((i) => i !== "Object")
+          .map(processExtends),
+      );
 
     if (finalExtends.length) {
       printer.print(` extends ${assertUnique(finalExtends).join(", ")}`);
