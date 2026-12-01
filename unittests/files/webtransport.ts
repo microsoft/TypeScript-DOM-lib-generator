@@ -40,3 +40,42 @@ async function testDatagramsWritable() {
 
   assertType<WritableStream>(datagramsWritable);
 }
+
+declare const transport: WebTransport;
+declare const bidirectionalStream: WebTransportBidirectionalStream;
+
+async function testBidirectionalStream() {
+  const result = await bidirectionalStream.readable.getReader().read();
+  if (!result.done) {
+    assertExact<Equals<typeof result.value, Uint8Array<ArrayBuffer>>>();
+  }
+
+  const writer = bidirectionalStream.writable.getWriter();
+  await writer.write(new ArrayBuffer(8));
+  await writer.write(new Uint8Array(8));
+  await writer.write(new DataView(new ArrayBuffer(8)));
+  // @ts-expect-error strings are not BufferSource
+  await writer.write("hello");
+
+  assertType<ReadableStream>(bidirectionalStream.readable);
+  assertType<WritableStream>(bidirectionalStream.writable);
+
+  // The spec types stay assignable
+  assertType<typeof bidirectionalStream.readable>(receiveStream);
+  assertType<typeof bidirectionalStream.writable>(sendStream);
+}
+
+async function testCreateUnidirectionalStream() {
+  const stream = await transport.createUnidirectionalStream();
+  const writer = stream.getWriter();
+  await writer.write(new ArrayBuffer(8));
+  await writer.write(new Uint8Array(8));
+  await writer.write(new DataView(new ArrayBuffer(8)));
+  // @ts-expect-error strings are not BufferSource
+  await writer.write("hello");
+
+  assertType<WritableStream>(stream);
+
+  // The spec type stays assignable
+  assertType<typeof stream>(sendStream);
+}
