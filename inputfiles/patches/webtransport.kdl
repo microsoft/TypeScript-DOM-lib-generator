@@ -30,15 +30,25 @@ interface WebTransport {
   // Only Gecko implements the return type as SendStream as of 2025-12
   method createUnidirectionalStream signatureIndex=0 {
     type {
-      type WritableStream
+      type WritableStream {
+        type BufferSource
+      }
     }
   }
 }
 
 interface WebTransportBidirectionalStream {
   // Only Gecko implements readable/writable as Receive/SendStream as of 2025-12
-  property readable type=ReadableStream
-  property writable type=WritableStream
+  property readable {
+    type ReadableStream {
+      type Uint8Array
+    }
+  }
+  property writable {
+    type WritableStream {
+      type BufferSource
+    }
+  }
 }
 
 interface WebTransportDatagramDuplexStream {
