@@ -1,5 +1,6 @@
 {
     "Window": [
+        "AddressValueMap",
         "AesCbcParams",
         "AesCtrParams",
         "AesDerivedKeyParams",
@@ -61,6 +62,7 @@
         "VideoFacingModeEnum"
     ],
     "Worker": [
+        "AddressValueMap",
         "AesCbcParams",
         "AesCtrParams",
         "AesDerivedKeyParams",
@@ -88,6 +90,7 @@
         "ValueTypeMap"
     ],
     "Worklet": [
+        "AddressValueMap",
         "ValueTypeMap"
     ]
 }
