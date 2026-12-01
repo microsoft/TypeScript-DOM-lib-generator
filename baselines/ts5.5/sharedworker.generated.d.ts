@@ -12919,7 +12919,7 @@ declare namespace WebAssembly {
      *
      * [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/Memory)
      */
-    interface Memory<TArrayBuffer extends ArrayBufferLike = ArrayBufferLike> {
+    interface Memory<TArrayBuffer extends ArrayBufferLike = ArrayBufferLike, TAddress extends AddressType = "i32"> {
         /**
          * The read-only **`buffer`** prototype property of the WebAssembly.Memory object returns the buffer contained in the memory. Depending on whether or not the memory was constructed with shared: true, the buffer is either an ArrayBuffer or a SharedArrayBuffer.
          *
@@ -12931,15 +12931,15 @@ declare namespace WebAssembly {
          *
          * [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/Memory/grow)
          */
-        grow(delta: AddressValue): AddressValue;
+        grow(delta: AddressValueMap[TAddress]): AddressValueMap[TAddress];
         toFixedLengthBuffer(): TArrayBuffer;
         toResizableBuffer(): TArrayBuffer;
     }
 
     var Memory: {
         prototype: Memory;
-        new(descriptor: MemoryDescriptor & { shared?: false }): Memory<ArrayBuffer>;
-        new(descriptor: MemoryDescriptor): Memory<ArrayBufferLike>;
+        new<TAddress extends AddressType = "i32">(descriptor: MemoryDescriptor<TAddress> & { shared?: false }): Memory<ArrayBuffer, TAddress>;
+        new<TAddress extends AddressType = "i32">(descriptor: MemoryDescriptor<TAddress>): Memory<ArrayBufferLike, TAddress>;
     };
 
     /**
@@ -12988,36 +12988,36 @@ declare namespace WebAssembly {
      *
      * [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/Table)
      */
-    interface Table {
+    interface Table<TAddress extends AddressType = "i32"> {
         /**
          * The read-only **`length`** prototype property of the WebAssembly.Table object returns the length of the table, i.e., the number of elements in the table.
          *
          * [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/Table/length)
          */
-        readonly length: AddressValue;
+        readonly length: AddressValueMap[TAddress];
         /**
          * The **`get()`** prototype method of the WebAssembly.Table() object retrieves the element stored at a given index.
          *
          * [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/Table/get)
          */
-        get(index: AddressValue): any;
+        get(index: AddressValueMap[TAddress]): any;
         /**
          * The **`grow()`** prototype method of the WebAssembly.Table object increases the size of the Table instance by a specified number of elements, filled with the provided value.
          *
          * [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/Table/grow)
          */
-        grow(delta: AddressValue, value?: any): AddressValue;
+        grow(delta: AddressValueMap[TAddress], value?: any): AddressValueMap[TAddress];
         /**
          * The **`set()`** prototype method of the WebAssembly.Table object mutates a reference stored at a given index to a different value.
          *
          * [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/Table/set)
          */
-        set(index: AddressValue, value?: any): void;
+        set(index: AddressValueMap[TAddress], value?: any): void;
     }
 
     var Table: {
         prototype: Table;
-        new(descriptor: TableDescriptor, value?: any): Table;
+        new<TAddress extends AddressType = "i32">(descriptor: TableDescriptor<TAddress>, value?: any): Table<TAddress>;
     };
 
     /**
@@ -13033,6 +13033,11 @@ declare namespace WebAssembly {
         new(type: TagType): Tag;
     };
 
+    interface AddressValueMap {
+        i32: number;
+        i64: bigint;
+    }
+
     interface ExceptionOptions {
         traceStack?: boolean;
     }
@@ -13042,10 +13047,10 @@ declare namespace WebAssembly {
         value: T;
     }
 
-    interface MemoryDescriptor {
-        address?: AddressType;
-        initial: AddressValue;
-        maximum?: AddressValue;
+    interface MemoryDescriptor<TAddress extends AddressType = "i32"> {
+        address?: TAddress;
+        initial: AddressValueMap[TAddress];
+        maximum?: AddressValueMap[TAddress];
         shared?: boolean;
     }
 
@@ -13060,11 +13065,11 @@ declare namespace WebAssembly {
         name: string;
     }
 
-    interface TableDescriptor {
-        address?: AddressType;
+    interface TableDescriptor<TAddress extends AddressType = "i32"> {
+        address?: TAddress;
         element: TableKind;
-        initial: AddressValue;
-        maximum?: AddressValue;
+        initial: AddressValueMap[TAddress];
+        maximum?: AddressValueMap[TAddress];
     }
 
     interface TagType {
@@ -13097,7 +13102,7 @@ declare namespace WebAssembly {
     type AddressValue = number;
     type ExportValue = Function | Global | Memory | Table;
     type Exports = Record<string, ExportValue>;
-    type ImportValue = ExportValue | number;
+    type ImportValue = ExportValue | Memory<ArrayBufferLike, AddressType> | Table<AddressType> | number;
     type Imports = Record<string, ModuleImports>;
     type ModuleImports = Record<string, ImportValue>;
     type ValueType = keyof ValueTypeMap;

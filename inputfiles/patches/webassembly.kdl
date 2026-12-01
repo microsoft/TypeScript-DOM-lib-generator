@@ -12,11 +12,19 @@ dictionary ValueTypeMap legacyNamespace=WebAssembly {
   member v128 required=#true overrideType=never
 }
 
+// Maps an address type to the values it takes: 64-bit memories and tables use bigint
+// https://webassembly.github.io/spec/js-api/#addressvaluetou64
+dictionary AddressValueMap legacyNamespace=WebAssembly {
+  member i32 required=#true type=long
+  member i64 required=#true type=bigint
+}
+
 dictionary MemoryDescriptor {
   member shared type=boolean
 }
 
-typedef ImportValue legacyNamespace=WebAssembly {
+// 64-bit memories and tables can be imported too
+typedef ImportValue legacyNamespace=WebAssembly overrideType="ExportValue | Memory<ArrayBufferLike, AddressType> | Table<AddressType> | number" {
   type ExportValue
   type long
 }
