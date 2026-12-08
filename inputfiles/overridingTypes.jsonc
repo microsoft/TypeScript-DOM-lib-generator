@@ -2852,12 +2852,17 @@
                         "name": "TArrayBuffer",
                         "extends": "ArrayBufferLike",
                         "default": "ArrayBufferLike"
+                    },
+                    {
+                        "name": "TAddress",
+                        "extends": "AddressType",
+                        "default": "\"i32\""
                     }
                 ],
                 "constructor": {
                     "overrideSignatures": [
-                        "new(descriptor: MemoryDescriptor & { shared?: false }): Memory<ArrayBuffer>",
-                        "new(descriptor: MemoryDescriptor): Memory<ArrayBufferLike>"
+                        "new<TAddress extends AddressType = \"i32\">(descriptor: MemoryDescriptor<TAddress> & { shared?: false }): Memory<ArrayBuffer, TAddress>",
+                        "new<TAddress extends AddressType = \"i32\">(descriptor: MemoryDescriptor<TAddress>): Memory<ArrayBufferLike, TAddress>"
                     ]
                 },
                 "properties": {
@@ -2869,6 +2874,11 @@
                 },
                 "methods": {
                     "method": {
+                        "grow": {
+                            "overrideSignatures": [
+                                "grow(delta: AddressValueMap[TAddress]): AddressValueMap[TAddress]"
+                            ]
+                        },
                         "toFixedLengthBuffer": {
                             "overrideSignatures": [
                                 "toFixedLengthBuffer(): TArrayBuffer"
@@ -2877,6 +2887,49 @@
                         "toResizableBuffer": {
                             "overrideSignatures": [
                                 "toResizableBuffer(): TArrayBuffer"
+                            ]
+                        }
+                    }
+                }
+            },
+            // 64-bit tables (memory64) take and return bigint addresses
+            // https://webassembly.github.io/spec/js-api/#tables
+            "Table": {
+                "name": "Table",
+                "typeParameters": [
+                    {
+                        "name": "TAddress",
+                        "extends": "AddressType",
+                        "default": "\"i32\""
+                    }
+                ],
+                "constructor": {
+                    "overrideSignatures": [
+                        "new<TAddress extends AddressType = \"i32\">(descriptor: TableDescriptor<TAddress>, value?: any): Table<TAddress>"
+                    ]
+                },
+                "properties": {
+                    "property": {
+                        "length": {
+                            "overrideType": "AddressValueMap[TAddress]"
+                        }
+                    }
+                },
+                "methods": {
+                    "method": {
+                        "get": {
+                            "overrideSignatures": [
+                                "get(index: AddressValueMap[TAddress]): any"
+                            ]
+                        },
+                        "grow": {
+                            "overrideSignatures": [
+                                "grow(delta: AddressValueMap[TAddress], value?: any): AddressValueMap[TAddress]"
+                            ]
+                        },
+                        "set": {
+                            "overrideSignatures": [
+                                "set(index: AddressValueMap[TAddress], value?: any): void"
                             ]
                         }
                     }
@@ -3287,10 +3340,50 @@
                 "legacyNamespace": "WebAssembly"
             },
             "MemoryDescriptor": {
-                "legacyNamespace": "WebAssembly"
+                "legacyNamespace": "WebAssembly",
+                "typeParameters": [
+                    {
+                        "name": "TAddress",
+                        "extends": "AddressType",
+                        "default": "\"i32\""
+                    }
+                ],
+                "members": {
+                    "member": {
+                        "address": {
+                            "overrideType": "TAddress"
+                        },
+                        "initial": {
+                            "overrideType": "AddressValueMap[TAddress]"
+                        },
+                        "maximum": {
+                            "overrideType": "AddressValueMap[TAddress]"
+                        }
+                    }
+                }
             },
             "TableDescriptor": {
-                "legacyNamespace": "WebAssembly"
+                "legacyNamespace": "WebAssembly",
+                "typeParameters": [
+                    {
+                        "name": "TAddress",
+                        "extends": "AddressType",
+                        "default": "\"i32\""
+                    }
+                ],
+                "members": {
+                    "member": {
+                        "address": {
+                            "overrideType": "TAddress"
+                        },
+                        "initial": {
+                            "overrideType": "AddressValueMap[TAddress]"
+                        },
+                        "maximum": {
+                            "overrideType": "AddressValueMap[TAddress]"
+                        }
+                    }
+                }
             },
             "GlobalDescriptor": {
                 "legacyNamespace": "WebAssembly",
