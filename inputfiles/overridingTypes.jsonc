@@ -1759,6 +1759,20 @@
                     }
                 }
             },
+            "RTCRtpScriptTransform": {
+                "constructor": {
+                    "signature": {
+                        "0": {
+                            "param": [
+                                {
+                                    "name": "transfer",
+                                    "overrideType": "Transferable[]"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
             "ServiceWorkerGlobalScope": {
                 "events": {
                     "event": [
