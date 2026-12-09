@@ -31,6 +31,16 @@ interface-mixin CanvasCompositing {
   property globalCompositeOperation type=GlobalCompositeOperation
 }
 
+// The repeat modes from the canvas spec, plus the empty string it accepts as an
+// alias for "repeat". `null` is kept too (the IDL marks repetition
+// [LegacyNullToEmptyString]) and appended automatically.
+// https://html.spec.whatwg.org/multipage/canvas.html#dom-context-2d-createpattern
+interface-mixin CanvasFillStrokeStyles {
+  method createPattern signatureIndex=0 {
+    param repetition overrideType=#""repeat" | "repeat-x" | "repeat-y" | "no-repeat" | """#
+  }
+}
+
 removals {
   // Blink only as of 2025-12
   enum PredefinedColorSpace {
