@@ -42316,7 +42316,7 @@ interface WebTransport {
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransport/createUnidirectionalStream)
      */
-    createUnidirectionalStream(options?: WebTransportSendStreamOptions): Promise<WritableStream>;
+    createUnidirectionalStream(options?: WebTransportSendStreamOptions): Promise<WritableStream<BufferSource>>;
     /**
      * The **`getStats()`** method of the WebTransport interface asynchronously returns an object containing HTTP/3 connection statistics.
      *
@@ -42348,13 +42348,13 @@ interface WebTransportBidirectionalStream {
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportBidirectionalStream/readable)
      */
-    readonly readable: ReadableStream;
+    readonly readable: ReadableStream<Uint8Array>;
     /**
      * The **`writable`** read-only property of the WebTransportBidirectionalStream interface returns a WebTransportSendStream instance that can be used to write outgoing data.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportBidirectionalStream/writable)
      */
-    readonly writable: WritableStream;
+    readonly writable: WritableStream<BufferSource>;
 }
 
 declare var WebTransportBidirectionalStream: {
