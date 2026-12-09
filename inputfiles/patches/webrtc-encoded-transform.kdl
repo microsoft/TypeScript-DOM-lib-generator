@@ -19,6 +19,15 @@ interface RTCRtpScriptTransform {
   }
 }
 
+// The readable/writable streams carry encoded media frames whose concrete type
+// depends on the track kind, so expose it as a type parameter. Defaulted to the
+// full union to keep existing `RTCRtpScriptTransformer` references valid.
+interface RTCRtpScriptTransformer {
+  typeParameters T extends="RTCEncodedAudioFrame | RTCEncodedVideoFrame" default="RTCEncodedAudioFrame | RTCEncodedVideoFrame"
+  property readable overrideType="ReadableStream<T>"
+  property writable overrideType="WritableStream<T>"
+}
+
 removals {
   dictionary RTCEncodedAudioFrameMetadata {
     member audioLevel // No implementation as of 2025-05
