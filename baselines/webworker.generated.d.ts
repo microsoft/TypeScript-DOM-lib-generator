@@ -9348,7 +9348,7 @@ declare var RTCEncodedVideoFrame: {
  *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpScriptTransformer)
  */
-interface RTCRtpScriptTransformer extends EventTarget {
+interface RTCRtpScriptTransformer<T extends RTCEncodedAudioFrame | RTCEncodedVideoFrame = RTCEncodedAudioFrame | RTCEncodedVideoFrame> extends EventTarget {
     /**
      * The **`options`** read-only property of the RTCRtpScriptTransformer interface returns the object that was (optionally) passed as the second argument during construction of the corresponding RTCRtpScriptTransform.
      *
@@ -9360,13 +9360,13 @@ interface RTCRtpScriptTransformer extends EventTarget {
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpScriptTransformer/readable)
      */
-    readonly readable: ReadableStream;
+    readonly readable: ReadableStream<T>;
     /**
      * The **`writable`** read-only property of the RTCRtpScriptTransformer interface returns a WritableStream instance that can be used as a sink for encoded media frames enqueued on the corresponding RTCRtpScriptTransformer.readable.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpScriptTransformer/writable)
      */
-    readonly writable: WritableStream;
+    readonly writable: WritableStream<T>;
     /**
      * The **`generateKeyFrame()`** method of the RTCRtpScriptTransformer interface causes a video encoder to generate a key frame.
      *
