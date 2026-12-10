@@ -1,0 +1,10 @@
+// https://wicg.github.io/scheduling-apis/
+
+// any() takes sequence<AbortSignal> per spec, so any iterable is valid.
+// It is a static method, which the emitter's sequence -> Iterable overload pass
+// does not reach, so widen the parameter explicitly.
+interface TaskSignal {
+  method any signatureIndex=0 {
+    param signals overrideType="Iterable<AbortSignal>"
+  }
+}

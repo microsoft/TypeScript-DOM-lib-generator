@@ -1414,7 +1414,7 @@ declare var AbortSignal: {
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AbortSignal/any_static)
      */
-    any(signals: AbortSignal[]): AbortSignal;
+    any(signals: Iterable<AbortSignal>): AbortSignal;
     /**
      * The **`AbortSignal.timeout()`** static method returns an AbortSignal that will automatically abort after a specified time.
      *
@@ -9311,7 +9311,7 @@ declare var TaskSignal: {
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/TaskSignal/any_static)
      */
-    any(signals: AbortSignal[], init?: TaskSignalAnyInit): TaskSignal;
+    any(signals: Iterable<AbortSignal>, init?: TaskSignalAnyInit): TaskSignal;
 };
 
 /**
