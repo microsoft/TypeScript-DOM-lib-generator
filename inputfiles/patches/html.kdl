@@ -87,6 +87,13 @@ interface HTMLImageElement {
   property crossOrigin overrideType=#""anonymous" | "use-credentials""#
 }
 
+// kind is "file" or "string" while the item is usable; the spec also has it
+// return the empty string when the DataTransferItem is in the disabled mode.
+// https://html.spec.whatwg.org/multipage/dnd.html#dom-datatransferitem-kind
+interface DataTransferItem {
+  property kind overrideType=#""file" | "string" | """#
+}
+
 interface HTMLInputElement {
   property labels {
     type NodeListOf {
