@@ -55,4 +55,16 @@ class CopyingElement extends HTMLElement {
 declare const copyingElement: CopyingElement;
 assertType<CopyingElement>()(copyingElement.cloneNode())();
 
+// Overrides and detached calls written for the old Node return type still compile.
+class LegacyElement extends HTMLElement {
+  override cloneNode(deep?: boolean): Node {
+    return super.cloneNode(deep);
+  }
+}
+declare const legacyElement: LegacyElement;
+assertType<Node>()(legacyElement.cloneNode())();
+
+const detachedCloneNode = div.cloneNode;
+assertType<Node>()(detachedCloneNode(true))();
+
 export {};

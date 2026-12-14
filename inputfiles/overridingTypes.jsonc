@@ -560,8 +560,10 @@
                 "methods": {
                     "method": {
                         "cloneNode": {
+                            // The old signature stays as a fallback, so overrides, prototype patches and detached calls still compile
                             "overrideSignatures": [
-                                "cloneNode<T extends Node>(this: T, subtree?: boolean): T"
+                                "cloneNode<T extends Node>(this: T, subtree?: boolean): T",
+                                "cloneNode(subtree?: boolean): Node"
                             ]
                         },
                         "appendChild": {
