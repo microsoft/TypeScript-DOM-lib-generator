@@ -560,11 +560,9 @@
                 "methods": {
                     "method": {
                         "cloneNode": {
-                            "signature": {
-                                "0": {
-                                    "overrideType": "this"
-                                }
-                            }
+                            "overrideSignatures": [
+                                "cloneNode<T extends Node>(this: T, subtree?: boolean): T"
+                            ]
                         },
                         "appendChild": {
                             "signature": {

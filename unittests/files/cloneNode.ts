@@ -23,8 +23,36 @@ assertType<DocumentFragment>()(documentFragment.cloneNode())();
 declare const elementOrFragment: Element | DocumentFragment;
 assertType<Element | DocumentFragment>()(elementOrFragment.cloneNode())();
 
-class FancyButton extends HTMLButtonElement {}
+declare const template: HTMLTemplateElement;
+assertType<DocumentFragment>()(template.content.cloneNode(true))();
+
+declare const attr: Attr;
+assertType<Attr>()(attr.cloneNode())();
+
+const input = document.createElement("input");
+assertType<boolean>()(input.cloneNode().checked)();
+
+function cloneElement<E extends Element>(element: E) {
+  return element.cloneNode(true);
+}
+assertType<HTMLInputElement>()(cloneElement(input))();
+
+class FancyButton extends HTMLButtonElement {
+  cloneSelf() {
+    return this.cloneNode(true);
+  }
+}
 declare const fancyButton: FancyButton;
 assertType<FancyButton>()(fancyButton.cloneNode())();
+assertType<FancyButton>()(fancyButton.cloneSelf())();
+
+// Custom elements can override cloneNode by repeating the signature.
+class CopyingElement extends HTMLElement {
+  override cloneNode<T extends Node>(this: T, subtree?: boolean): T {
+    return super.cloneNode(subtree) as unknown as T;
+  }
+}
+declare const copyingElement: CopyingElement;
+assertType<CopyingElement>()(copyingElement.cloneNode())();
 
 export {};

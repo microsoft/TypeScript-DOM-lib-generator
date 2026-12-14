@@ -26397,7 +26397,7 @@ interface Node extends EventTarget {
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/cloneNode)
      */
-    cloneNode(subtree?: boolean): this;
+    cloneNode<T extends Node>(this: T, subtree?: boolean): T;
     /**
      * The **`compareDocumentPosition()`** method of the Node interface reports the position of its argument node relative to the node on which it is called.
      *
