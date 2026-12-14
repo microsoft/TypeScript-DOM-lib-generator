@@ -9345,7 +9345,7 @@ declare var RTCEncodedVideoFrame: {
  *
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpScriptTransformer)
  */
-interface RTCRtpScriptTransformer<T extends RTCEncodedAudioFrame | RTCEncodedVideoFrame = RTCEncodedAudioFrame | RTCEncodedVideoFrame> extends EventTarget {
+interface RTCRtpScriptTransformer<T extends RTCEncodedAudioFrame | RTCEncodedVideoFrame = any> extends EventTarget {
     /**
      * The **`options`** read-only property of the RTCRtpScriptTransformer interface returns the object that was (optionally) passed as the second argument during construction of the corresponding RTCRtpScriptTransform.
      *

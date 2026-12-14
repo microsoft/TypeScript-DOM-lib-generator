@@ -1,15 +1,28 @@
-// Regression test for #2612: the RTCRtpScriptTransformer type parameter should
-// thread through to its readable/writable streams.
+declare const event: RTCTransformEvent;
 
-declare const videoTransformer: RTCRtpScriptTransformer<RTCEncodedVideoFrame>;
+event.transformer.readable.pipeThrough(
+  new TransformStream({
+    transform(frame, controller) {
+      if (frame.type === "key") {
+        controller.enqueue(frame);
+      }
+    },
+  }),
+);
 
-const videoReadable: ReadableStream<RTCEncodedVideoFrame> = videoTransformer.readable;
-const videoWritable: WritableStream<RTCEncodedVideoFrame> = videoTransformer.writable;
-void videoReadable;
-void videoWritable;
+const audioTransformer: RTCRtpScriptTransformer<RTCEncodedAudioFrame> =
+  event.transformer;
+audioTransformer.readable.pipeThrough(
+  new TransformStream({
+    transform(frame) {
+      // @ts-expect-error audio frames have no type
+      frame.type;
+    },
+  }),
+);
 
-// A bare reference keeps working via the default type argument (non-breaking).
-declare const defaultTransformer: RTCRtpScriptTransformer;
-const defaultReadable: ReadableStream<RTCEncodedAudioFrame | RTCEncodedVideoFrame> =
-  defaultTransformer.readable;
-void defaultReadable;
+const videoTransformer: RTCRtpScriptTransformer<RTCEncodedVideoFrame> =
+  event.transformer;
+declare const audioFrame: RTCEncodedAudioFrame;
+// @ts-expect-error a video transformer only takes video frames
+videoTransformer.writable.getWriter().write(audioFrame);
