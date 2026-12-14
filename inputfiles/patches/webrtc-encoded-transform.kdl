@@ -19,9 +19,9 @@ interface RTCRtpScriptTransform {
   }
 }
 
-// Defaults to any since `RTCTransformEvent.transformer` can't pass a type argument
+// Defaults to both frame types, since `RTCTransformEvent.transformer` can't pass a type argument
 interface RTCRtpScriptTransformer {
-  typeParameters T extends="RTCEncodedAudioFrame | RTCEncodedVideoFrame" default=any
+  typeParameters T extends="RTCEncodedAudioFrame | RTCEncodedVideoFrame" default="RTCEncodedAudioFrame | RTCEncodedVideoFrame"
   property readable overrideType="ReadableStream<T>"
   property writable overrideType="WritableStream<T>"
 }
