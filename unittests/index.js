@@ -16,3 +16,11 @@ for (const filename of await readdir(new URL("files/audioworklet", import.meta.u
     });
   }
 }
+
+for (const filename of await readdir(new URL("files/webworker", import.meta.url))) {
+  if (filename.endsWith(".ts")) {
+    execSync(`npx tsc generated/webworker.generated.d.ts unittests/files/webworker/${filename} --target es2020 --lib es2020 --types --noEmit --ignoreConfig`, {
+      stdio: "inherit"
+    });
+  }
+}
