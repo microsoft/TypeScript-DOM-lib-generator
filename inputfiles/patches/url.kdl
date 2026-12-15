@@ -1,7 +1,27 @@
+// Numbers are stringified on the way in, values read back are always strings.
+// KDL type nodes can't give a record its value type, hence the overrideType.
 interface URLSearchParams {
     constructor signatureIndex=0 {
-        param init {
-            additionalTypes URLSearchParams
+        param init overrideType="(string | number)[][] | Record<string, string | number> | string | URLSearchParams"
+    }
+    method append signatureIndex=0 {
+        param value {
+            additionalTypes double
+        }
+    }
+    method delete signatureIndex=0 {
+        param value {
+            additionalTypes double
+        }
+    }
+    method has signatureIndex=0 {
+        param value {
+            additionalTypes double
+        }
+    }
+    method set signatureIndex=0 {
+        param value {
+            additionalTypes double
         }
     }
 }
