@@ -9767,13 +9767,13 @@ interface URLSearchParams {
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/URLSearchParams/append)
      */
-    append(name: string, value: string): void;
+    append(name: string, value: string | number): void;
     /**
      * The **`delete()`** method of the URLSearchParams interface deletes specified parameters and their associated value(s) from the list of all search parameters.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/URLSearchParams/delete)
      */
-    delete(name: string, value?: string): void;
+    delete(name: string, value?: string | number): void;
     /**
      * The **`get()`** method of the URLSearchParams interface returns the first value associated to the given search parameter.
      *
@@ -9791,13 +9791,13 @@ interface URLSearchParams {
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/URLSearchParams/has)
      */
-    has(name: string, value?: string): boolean;
+    has(name: string, value?: string | number): boolean;
     /**
      * The **`set()`** method of the URLSearchParams interface sets the value associated with a given search parameter to the given value. If there were several matching values, this method deletes the others. If the search parameter doesn't exist, this method creates it.
      *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/URLSearchParams/set)
      */
-    set(name: string, value: string): void;
+    set(name: string, value: string | number): void;
     /**
      * The **`URLSearchParams.sort()`** method sorts all key/value pairs contained in this object in place and returns undefined. Key/value pairs are sorted by the values of the UTF-16 code units of the keys. This method uses a stable sorting algorithm (i.e., the relative order between key/value pairs with equal keys will be preserved).
      *
@@ -9810,7 +9810,7 @@ interface URLSearchParams {
 
 declare var URLSearchParams: {
     prototype: URLSearchParams;
-    new(init?: string[][] | Record<string, string> | string | URLSearchParams): URLSearchParams;
+    new(init?: (string | number)[][] | Record<string, string | number> | string | URLSearchParams): URLSearchParams;
 };
 
 /**
