@@ -9813,7 +9813,7 @@ interface URLSearchParams {
 
 declare var URLSearchParams: {
     prototype: URLSearchParams;
-    new(init?: (string | number)[][] | Record<string, string | number> | string | URLSearchParams): URLSearchParams;
+    new(init?: string[][] | [string, string | number][] | Record<string, string | number> | string | URLSearchParams): URLSearchParams;
 };
 
 /**
