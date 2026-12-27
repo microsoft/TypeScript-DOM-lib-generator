@@ -613,29 +613,37 @@ export function emitWebIdl(
       .join(", ")}>`;
   }
 
+  type PrintSignature = (content: string, deprecated?: boolean) => void;
+
   /// Emit overloads for the createElement method
-  function emitCreateElementOverloads(m: Browser.Method) {
+  function emitCreateElementOverloads(
+    m: Browser.Method,
+    printSignature: PrintSignature,
+  ) {
     if (
       matchParamMethodSignature(m, "createElement", "Element", [
         "string",
         "string | ElementCreationOptions",
       ])
     ) {
-      printer.printLine(
+      printSignature(
         "createElement<K extends keyof HTMLElementTagNameMap>(tagName: K, options?: ElementCreationOptions): HTMLElementTagNameMap[K];",
       );
-      printer.printLine("/** @deprecated */");
-      printer.printLine(
+      printSignature(
         "createElement<K extends keyof HTMLElementDeprecatedTagNameMap>(tagName: K, options?: ElementCreationOptions): HTMLElementDeprecatedTagNameMap[K];",
+        true,
       );
-      printer.printLine(
+      printSignature(
         "createElement(tagName: string, options?: ElementCreationOptions): HTMLElement;",
       );
     }
   }
 
   /// Emit overloads for the getElementsByTagName method
-  function emitGetElementsByTagNameOverloads(m: Browser.Method) {
+  function emitGetElementsByTagNameOverloads(
+    m: Browser.Method,
+    printSignature: PrintSignature,
+  ) {
     if (
       matchParamMethodSignature(
         m,
@@ -646,70 +654,79 @@ export function emitWebIdl(
     ) {
       const paramName = m.signature[0].param![0].name;
       for (const mapName of tagNameMapNames) {
-        printer.printLine(
+        printSignature(
           `getElementsByTagName<K extends keyof ${mapName}>(${paramName}: K): HTMLCollectionOf<${mapName}[K]>;`,
         );
       }
-      printer.printLine("/** @deprecated */");
-      printer.printLine(
+      printSignature(
         `getElementsByTagName<K extends keyof HTMLElementDeprecatedTagNameMap>(${paramName}: K): HTMLCollectionOf<HTMLElementDeprecatedTagNameMap[K]>;`,
+        true,
       );
-      printer.printLine(
+      printSignature(
         `getElementsByTagName(${paramName}: string): HTMLCollectionOf<Element>;`,
       );
     }
   }
 
   /// Emit overloads for the matches method
-  function emitMatchesOverloads(m: Browser.Method) {
+  function emitMatchesOverloads(
+    m: Browser.Method,
+    printSignature: PrintSignature,
+  ) {
     if (matchParamMethodSignature(m, "matches", "boolean", "string")) {
       const paramName = m.signature[0].param![0].name;
       for (const mapName of tagNameMapNames) {
-        printer.printLine(
+        printSignature(
           `matches<K extends keyof ${mapName}>(${paramName}: K): this is ${mapName}[K];`,
         );
       }
-      printer.printLine(`matches(${paramName}: string): boolean;`);
+      printSignature(`matches(${paramName}: string): boolean;`);
     }
   }
 
   /// Emit overloads for the querySelector method
-  function emitQuerySelectorOverloads(m: Browser.Method) {
+  function emitQuerySelectorOverloads(
+    m: Browser.Method,
+    printSignature: PrintSignature,
+  ) {
     if (
       matchParamMethodSignature(m, "querySelector", "Element | null", "string")
     ) {
       const paramName = m.signature[0].param![0].name;
       for (const mapName of tagNameMapNames) {
-        printer.printLine(
+        printSignature(
           `querySelector<K extends keyof ${mapName}>(${paramName}: K): ${mapName}[K] | null;`,
         );
       }
-      printer.printLine("/** @deprecated */");
-      printer.printLine(
+      printSignature(
         `querySelector<K extends keyof HTMLElementDeprecatedTagNameMap>(${paramName}: K): HTMLElementDeprecatedTagNameMap[K] | null;`,
+        true,
       );
-      printer.printLine(
+      printSignature(
         `querySelector<E extends Element = Element>(${paramName}: string): E | null;`,
       );
     }
   }
 
   /// Emit overloads for the querySelectorAll method
-  function emitQuerySelectorAllOverloads(m: Browser.Method) {
+  function emitQuerySelectorAllOverloads(
+    m: Browser.Method,
+    printSignature: PrintSignature,
+  ) {
     if (
       matchParamMethodSignature(m, "querySelectorAll", "NodeList", "string")
     ) {
       const paramName = m.signature[0].param![0].name;
       for (const mapName of tagNameMapNames) {
-        printer.printLine(
+        printSignature(
           `querySelectorAll<K extends keyof ${mapName}>(${paramName}: K): NodeListOf<${mapName}[K]>;`,
         );
       }
-      printer.printLine("/** @deprecated */");
-      printer.printLine(
+      printSignature(
         `querySelectorAll<K extends keyof HTMLElementDeprecatedTagNameMap>(${paramName}: K): NodeListOf<HTMLElementDeprecatedTagNameMap[K]>;`,
+        true,
       );
-      printer.printLine(
+      printSignature(
         `querySelectorAll<E extends Element = Element>(${paramName}: string): NodeListOf<E>;`,
       );
     }
@@ -737,7 +754,10 @@ export function emitWebIdl(
   }
 
   /// Emit overloads for the createEvent method
-  function emitCreateEventOverloads(m: Browser.Method) {
+  function emitCreateEventOverloads(
+    m: Browser.Method,
+    printSignature: PrintSignature,
+  ) {
     if (matchParamMethodSignature(m, "createEvent", "Event", "string")) {
       // Emit plurals. For example, "Events", "MutationEvents"
       const hasPlurals = [
@@ -748,12 +768,12 @@ export function emitWebIdl(
         "UIEvent",
       ];
       for (const x of distinctETypeList) {
-        printer.printLine(`createEvent(eventInterface: "${x}"): ${x};`);
+        printSignature(`createEvent(eventInterface: "${x}"): ${x};`);
         if (hasPlurals.includes(x)) {
-          printer.printLine(`createEvent(eventInterface: "${x}s"): ${x};`);
+          printSignature(`createEvent(eventInterface: "${x}s"): ${x};`);
         }
       }
-      printer.printLine("createEvent(eventInterface: string): Event;");
+      printSignature("createEvent(eventInterface: string): Event;");
     }
   }
 
@@ -841,7 +861,13 @@ export function emitWebIdl(
       `interface ${getNameWithTypeParameters(cb.typeParameters, cb.name)} {`,
     );
     printer.increaseIndent();
-    emitSignatures(cb, "", "", printer.printLine, true);
+    emitSignatures(
+      cb,
+      "",
+      "",
+      createSignaturePrinter(cb, printer.printLine),
+      true,
+    );
     printer.decreaseIndent();
     printer.printLine("}");
     printer.printLine("");
@@ -1028,6 +1054,26 @@ export function emitWebIdl(
     }
   }
 
+  // Signature help shows only the documentation of the selected overload.
+  function createSignaturePrinter(
+    method: Browser.AnonymousMethod,
+    printLine: (content: string) => void,
+  ): PrintSignature {
+    let first = true;
+    return (content, deprecated) => {
+      if (first) {
+        emitComments(
+          { ...method, deprecated: deprecated || method.deprecated },
+          printLine,
+        );
+        first = false;
+      } else {
+        emitComments({ mdnUrl: method.mdnUrl, deprecated }, printLine);
+      }
+      printLine(content);
+    };
+  }
+
   function emitMethod(
     prefix: string,
     m: Browser.Method,
@@ -1041,42 +1087,42 @@ export function emitWebIdl(
       }
     }
 
-    emitComments(m, printLine);
+    const printSignature = createSignaturePrinter(m, printLine);
 
     switch (m.name) {
       case "createElement":
-        return emitCreateElementOverloads(m);
+        return emitCreateElementOverloads(m, printSignature);
       case "createEvent":
-        return emitCreateEventOverloads(m);
+        return emitCreateEventOverloads(m, printSignature);
       case "getElementsByTagName":
-        return emitGetElementsByTagNameOverloads(m);
+        return emitGetElementsByTagNameOverloads(m, printSignature);
       case "matches":
-        return emitMatchesOverloads(m);
+        return emitMatchesOverloads(m, printSignature);
       case "querySelector":
-        return emitQuerySelectorOverloads(m);
+        return emitQuerySelectorOverloads(m, printSignature);
       case "querySelectorAll":
-        return emitQuerySelectorAllOverloads(m);
+        return emitQuerySelectorAllOverloads(m, printSignature);
     }
 
-    emitSignatures(m, prefix, m.name, printLine);
+    emitSignatures(m, prefix, m.name, printSignature);
   }
 
   function emitSignature(
     s: Browser.Signature,
     prefix: string | undefined,
     name: string | undefined,
-    printLine: (s: string) => void,
+    printSignature: PrintSignature,
     shouldResolvePromise?: boolean,
   ) {
     const paramsString = s.param ? paramsToString(s.param) : "";
     const resolved = shouldResolvePromise ? resolvePromise(s) : s;
     const returnType = convertDomTypeToTsReturnType(resolved);
-    emitComments(s, printLine);
-    printLine(
+    printSignature(
       `${prefix || ""}${getNameWithTypeParameters(
         s.typeParameters,
         name || "",
       )}(${paramsString}): ${returnType};`,
+      s.deprecated,
     );
   }
 
@@ -1084,15 +1130,19 @@ export function emitWebIdl(
     method: Browser.AnonymousMethod,
     prefix: string,
     name: string,
-    printLine: (s: string) => void,
+    printSignature: PrintSignature,
     shouldResolvePromise?: boolean,
   ) {
     if (method.overrideSignatures) {
-      method.overrideSignatures!.forEach((s) => printLine(`${prefix}${s};`));
+      method.overrideSignatures!.forEach((s) =>
+        printSignature(`${prefix}${s};`),
+      );
     } else if (method.signature) {
-      method.additionalSignatures?.forEach((s) => printLine(`${prefix}${s};`));
+      method.additionalSignatures?.forEach((s) =>
+        printSignature(`${prefix}${s};`),
+      );
       method.signature.forEach((sig) =>
-        emitSignature(sig, prefix, name, printLine, shouldResolvePromise),
+        emitSignature(sig, prefix, name, printSignature, shouldResolvePromise),
       );
     }
   }
@@ -1266,8 +1316,12 @@ export function emitWebIdl(
 
     // Emit constructor signature
     if (constructor) {
-      emitComments(constructor, printer.print);
-      emitSignatures(constructor, "", "new", printer.printLine);
+      emitSignatures(
+        constructor,
+        "",
+        "new",
+        createSignaturePrinter(constructor, printer.printLine),
+      );
     } else {
       printer.printLine(`new(): ${i.name};`);
     }
