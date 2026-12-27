@@ -11132,7 +11132,7 @@ interface ChildNode extends Node {
      *
      * Throws a "HierarchyRequestError" DOMException if the constraints of the node tree are violated.
      *
-     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CharacterData/after)
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/after)
      */
     after(...nodes: (Node | string)[]): void;
     /**
@@ -11140,13 +11140,13 @@ interface ChildNode extends Node {
      *
      * Throws a "HierarchyRequestError" DOMException if the constraints of the node tree are violated.
      *
-     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CharacterData/before)
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/before)
      */
     before(...nodes: (Node | string)[]): void;
     /**
      * Removes node.
      *
-     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CharacterData/remove)
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/remove)
      */
     remove(): void;
     /**
@@ -11154,7 +11154,7 @@ interface ChildNode extends Node {
      *
      * Throws a "HierarchyRequestError" DOMException if the constraints of the node tree are violated.
      *
-     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CharacterData/replaceWith)
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/replaceWith)
      */
     replaceWith(...nodes: (Node | string)[]): void;
 }
