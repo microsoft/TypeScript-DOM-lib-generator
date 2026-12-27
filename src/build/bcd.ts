@@ -1,3 +1,4 @@
+import api from "bcd-idl-mapper";
 import * as Browser from "./types.ts";
 import type {
   CompatStatement,
@@ -78,9 +79,16 @@ export function getDeprecationData(webidl: Browser.WebIdl): Browser.WebIdl {
 }
 
 export function getDocsData(webidl: Browser.WebIdl): Browser.WebIdl {
-  return mapToBcdCompat(webidl, ({ compat }) => {
-    if (compat?.mdn_url) {
-      return { mdnUrl: compat.mdn_url };
+  return mapToBcdCompat(webidl, ({ key, parentKey, compat }) => {
+    // ChildNode is shared by several interfaces. Prefer Element over the
+    // first context in BCD (currently CharacterData) for its method links.
+    const elementUrl =
+      parentKey === "ChildNode"
+        ? api.__mixins.ChildNode[key]?.Element?.__compat?.mdn_url
+        : undefined;
+    const mdnUrl = elementUrl ?? compat?.mdn_url;
+    if (mdnUrl) {
+      return { mdnUrl };
     }
   }) as Browser.WebIdl;
 }
