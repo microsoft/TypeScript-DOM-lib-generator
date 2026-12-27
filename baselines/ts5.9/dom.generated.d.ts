@@ -4238,6 +4238,7 @@ interface Attr extends Node {
     value: string;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent) */
     get textContent(): string;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent) */
     set textContent(value: string | null);
 }
 
@@ -4796,6 +4797,7 @@ interface AudioNode extends EventTarget {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioNode/connect)
      */
     connect(destinationNode: AudioNode, output?: number, input?: number): AudioNode;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioNode/connect) */
     connect(destinationParam: AudioParam, output?: number): void;
     /**
      * The **`disconnect()`** method of the AudioNode interface lets you disconnect one or more nodes from the node on which the method is called.
@@ -4803,11 +4805,17 @@ interface AudioNode extends EventTarget {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioNode/disconnect)
      */
     disconnect(): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioNode/disconnect) */
     disconnect(output: number): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioNode/disconnect) */
     disconnect(destinationNode: AudioNode): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioNode/disconnect) */
     disconnect(destinationNode: AudioNode, output: number): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioNode/disconnect) */
     disconnect(destinationNode: AudioNode, output: number, input: number): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioNode/disconnect) */
     disconnect(destinationParam: AudioParam): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioNode/disconnect) */
     disconnect(destinationParam: AudioParam, output: number): void;
 }
 
@@ -10757,7 +10765,9 @@ interface CanvasCompositing {
 interface CanvasDrawImage {
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/drawImage) */
     drawImage(image: CanvasImageSource, dx: number, dy: number): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/drawImage) */
     drawImage(image: CanvasImageSource, dx: number, dy: number, dw: number, dh: number): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/drawImage) */
     drawImage(image: CanvasImageSource, sx: number, sy: number, sw: number, sh: number, dx: number, dy: number, dw: number, dh: number): void;
 }
 
@@ -10766,18 +10776,23 @@ interface CanvasDrawPath {
     beginPath(): void;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/clip) */
     clip(fillRule?: CanvasFillRule): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/clip) */
     clip(path: Path2D, fillRule?: CanvasFillRule): void;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/fill) */
     fill(fillRule?: CanvasFillRule): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/fill) */
     fill(path: Path2D, fillRule?: CanvasFillRule): void;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/isPointInPath) */
     isPointInPath(x: number, y: number, fillRule?: CanvasFillRule): boolean;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/isPointInPath) */
     isPointInPath(path: Path2D, x: number, y: number, fillRule?: CanvasFillRule): boolean;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/isPointInStroke) */
     isPointInStroke(x: number, y: number): boolean;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/isPointInStroke) */
     isPointInStroke(path: Path2D, x: number, y: number): boolean;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/stroke) */
     stroke(): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/stroke) */
     stroke(path: Path2D): void;
 }
 
@@ -10823,11 +10838,13 @@ declare var CanvasGradient: {
 interface CanvasImageData {
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/createImageData) */
     createImageData(sw: number, sh: number, settings?: ImageDataSettings): ImageData;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/createImageData) */
     createImageData(imageData: ImageData): ImageData;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/getImageData) */
     getImageData(sx: number, sy: number, sw: number, sh: number, settings?: ImageDataSettings): ImageData;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/putImageData) */
     putImageData(imageData: ImageData, dx: number, dy: number): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/putImageData) */
     putImageData(imageData: ImageData, dx: number, dy: number, dirtyX: number, dirtyY: number, dirtyWidth: number, dirtyHeight: number): void;
 }
 
@@ -10997,6 +11014,7 @@ interface CanvasTransform {
     scale(x: number, y: number): void;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/setTransform) */
     setTransform(a: number, b: number, c: number, d: number, e: number, f: number): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/setTransform) */
     setTransform(transform?: DOMMatrix2DInit): void;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/transform) */
     transform(a: number, b: number, c: number, d: number, e: number, f: number): void;
@@ -11007,6 +11025,7 @@ interface CanvasTransform {
 interface CanvasUserInterface {
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/drawFocusIfNeeded) */
     drawFocusIfNeeded(element: Element): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D/drawFocusIfNeeded) */
     drawFocusIfNeeded(path: Path2D, element: Element): void;
 }
 
@@ -11118,6 +11137,7 @@ interface CharacterData extends Node, ChildNode, NonDocumentTypeChildNode {
     substringData(offset: number, count: number): string;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent) */
     get textContent(): string;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent) */
     set textContent(value: string | null);
 }
 
@@ -11526,6 +11546,7 @@ interface CookieStore extends EventTarget {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CookieStore/delete)
      */
     delete(name: string): Promise<void>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CookieStore/delete) */
     delete(options: CookieStoreDeleteOptions): Promise<void>;
     /**
      * The **`get()`** method of the CookieStore interface returns a Promise that resolves to a single cookie matching the given name or options object. The method will return the first cookie that matches.
@@ -11533,6 +11554,7 @@ interface CookieStore extends EventTarget {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CookieStore/get)
      */
     get(name: string): Promise<CookieListItem | null>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CookieStore/get) */
     get(options?: CookieStoreGetOptions): Promise<CookieListItem | null>;
     /**
      * The **`getAll()`** method of the CookieStore interface returns a Promise that resolves as an array of cookies that match the name or options passed to it. Passing no parameters will return all cookies for the current context.
@@ -11540,6 +11562,7 @@ interface CookieStore extends EventTarget {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CookieStore/getAll)
      */
     getAll(name: string): Promise<CookieList>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CookieStore/getAll) */
     getAll(options?: CookieStoreGetOptions): Promise<CookieList>;
     /**
      * The **`set()`** method of the CookieStore interface sets a cookie with the given name and value or options object.
@@ -11547,6 +11570,7 @@ interface CookieStore extends EventTarget {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CookieStore/set)
      */
     set(name: string, value: string): Promise<void>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CookieStore/set) */
     set(options: CookieInit): Promise<void>;
     addEventListener<K extends keyof CookieStoreEventMap>(type: K, listener: (this: CookieStore, ev: CookieStoreEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
     addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
@@ -12871,6 +12895,7 @@ interface DataTransferItemList {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DataTransferItemList/add)
      */
     add(data: string, type: string): DataTransferItem | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DataTransferItemList/add) */
     add(data: File): DataTransferItem | null;
     /**
      * The **`clear()`** method of the DataTransferItemList interface removes all DataTransferItem objects from the drag data items list, leaving the list empty.
@@ -13474,8 +13499,13 @@ interface Document extends Node, ARIANotifyMixin, DocumentOrShadowRoot, FontFace
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createElement)
      */
     createElement<K extends keyof HTMLElementTagNameMap>(tagName: K, options?: ElementCreationOptions): HTMLElementTagNameMap[K];
-    /** @deprecated */
+    /**
+     * @deprecated
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createElement)
+     */
     createElement<K extends keyof HTMLElementDeprecatedTagNameMap>(tagName: K, options?: ElementCreationOptions): HTMLElementDeprecatedTagNameMap[K];
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createElement) */
     createElement(tagName: string, options?: ElementCreationOptions): HTMLElement;
     /**
      * The **`createElementNS()`** method of the Document interface creates a new element with the specified namespace URI and qualified name.
@@ -13483,12 +13513,19 @@ interface Document extends Node, ARIANotifyMixin, DocumentOrShadowRoot, FontFace
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createElementNS)
      */
     createElementNS<K extends keyof HTMLElementTagNameMap>(namespaceURI: "http://www.w3.org/1999/xhtml", qualifiedName: K): HTMLElementTagNameMap[K];
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createElementNS) */
     createElementNS(namespaceURI: "http://www.w3.org/1999/xhtml", qualifiedName: string): HTMLElement;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createElementNS) */
     createElementNS<K extends keyof SVGElementTagNameMap>(namespaceURI: "http://www.w3.org/2000/svg", qualifiedName: K): SVGElementTagNameMap[K];
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createElementNS) */
     createElementNS(namespaceURI: "http://www.w3.org/2000/svg", qualifiedName: string): SVGElement;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createElementNS) */
     createElementNS<K extends keyof MathMLElementTagNameMap>(namespaceURI: "http://www.w3.org/1998/Math/MathML", qualifiedName: K): MathMLElementTagNameMap[K];
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createElementNS) */
     createElementNS(namespaceURI: "http://www.w3.org/1998/Math/MathML", qualifiedName: string): MathMLElement;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createElementNS) */
     createElementNS(namespaceURI: string | null, qualifiedName: string, options?: ElementCreationOptions): Element;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createElementNS) */
     createElementNS(namespace: string | null, qualifiedName: string, options?: string | ElementCreationOptions): Element;
     /**
      * Creates an event of the type specified. The returned object should be first initialized and can then be passed to EventTarget.dispatchEvent.
@@ -13497,78 +13534,151 @@ interface Document extends Node, ARIANotifyMixin, DocumentOrShadowRoot, FontFace
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent)
      */
     createEvent(eventInterface: "AnimationEvent"): AnimationEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "AnimationPlaybackEvent"): AnimationPlaybackEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "AudioProcessingEvent"): AudioProcessingEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "BeforeUnloadEvent"): BeforeUnloadEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "BlobEvent"): BlobEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "ClipboardEvent"): ClipboardEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "CloseEvent"): CloseEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "CommandEvent"): CommandEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "CompositionEvent"): CompositionEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "ContentVisibilityAutoStateChangeEvent"): ContentVisibilityAutoStateChangeEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "CookieChangeEvent"): CookieChangeEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "CustomEvent"): CustomEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "DeviceMotionEvent"): DeviceMotionEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "DeviceOrientationEvent"): DeviceOrientationEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "DocumentPictureInPictureEvent"): DocumentPictureInPictureEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "DragEvent"): DragEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "ErrorEvent"): ErrorEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "Event"): Event;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "Events"): Event;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "FocusEvent"): FocusEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "FontFaceSetLoadEvent"): FontFaceSetLoadEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "FormDataEvent"): FormDataEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "GPUUncapturedErrorEvent"): GPUUncapturedErrorEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "GamepadEvent"): GamepadEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "HashChangeEvent"): HashChangeEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "IDBVersionChangeEvent"): IDBVersionChangeEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "InputEvent"): InputEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "KeyboardEvent"): KeyboardEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "MIDIConnectionEvent"): MIDIConnectionEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "MIDIMessageEvent"): MIDIMessageEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "MediaEncryptedEvent"): MediaEncryptedEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "MediaKeyMessageEvent"): MediaKeyMessageEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "MediaQueryListEvent"): MediaQueryListEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "MediaStreamTrackEvent"): MediaStreamTrackEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "MessageEvent"): MessageEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "MouseEvent"): MouseEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "MouseEvents"): MouseEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "NavigateEvent"): NavigateEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "NavigationCurrentEntryChangeEvent"): NavigationCurrentEntryChangeEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "OfflineAudioCompletionEvent"): OfflineAudioCompletionEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "PageRevealEvent"): PageRevealEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "PageSwapEvent"): PageSwapEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "PageTransitionEvent"): PageTransitionEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "PaymentMethodChangeEvent"): PaymentMethodChangeEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "PaymentRequestUpdateEvent"): PaymentRequestUpdateEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "PictureInPictureEvent"): PictureInPictureEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "PointerEvent"): PointerEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "PopStateEvent"): PopStateEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "ProgressEvent"): ProgressEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "PromiseRejectionEvent"): PromiseRejectionEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "RTCDTMFToneChangeEvent"): RTCDTMFToneChangeEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "RTCDataChannelEvent"): RTCDataChannelEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "RTCErrorEvent"): RTCErrorEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "RTCPeerConnectionIceErrorEvent"): RTCPeerConnectionIceErrorEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "RTCPeerConnectionIceEvent"): RTCPeerConnectionIceEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "RTCTrackEvent"): RTCTrackEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "SecurityPolicyViolationEvent"): SecurityPolicyViolationEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "SpeechRecognitionErrorEvent"): SpeechRecognitionErrorEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "SpeechRecognitionEvent"): SpeechRecognitionEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "SpeechSynthesisErrorEvent"): SpeechSynthesisErrorEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "SpeechSynthesisEvent"): SpeechSynthesisEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "StorageEvent"): StorageEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "SubmitEvent"): SubmitEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "TaskPriorityChangeEvent"): TaskPriorityChangeEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "TextEvent"): TextEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "ToggleEvent"): ToggleEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "TouchEvent"): TouchEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "TrackEvent"): TrackEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "TransitionEvent"): TransitionEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "UIEvent"): UIEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "UIEvents"): UIEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "WebGLContextEvent"): WebGLContextEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: "WheelEvent"): WheelEvent;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent) */
     createEvent(eventInterface: string): Event;
     /**
      * The **`Document.createNodeIterator()`** method returns a new NodeIterator object.
@@ -13645,10 +13755,17 @@ interface Document extends Node, ARIANotifyMixin, DocumentOrShadowRoot, FontFace
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/getElementsByTagName)
      */
     getElementsByTagName<K extends keyof HTMLElementTagNameMap>(qualifiedName: K): HTMLCollectionOf<HTMLElementTagNameMap[K]>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/getElementsByTagName) */
     getElementsByTagName<K extends keyof SVGElementTagNameMap>(qualifiedName: K): HTMLCollectionOf<SVGElementTagNameMap[K]>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/getElementsByTagName) */
     getElementsByTagName<K extends keyof MathMLElementTagNameMap>(qualifiedName: K): HTMLCollectionOf<MathMLElementTagNameMap[K]>;
-    /** @deprecated */
+    /**
+     * @deprecated
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/getElementsByTagName)
+     */
     getElementsByTagName<K extends keyof HTMLElementDeprecatedTagNameMap>(qualifiedName: K): HTMLCollectionOf<HTMLElementDeprecatedTagNameMap[K]>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/getElementsByTagName) */
     getElementsByTagName(qualifiedName: string): HTMLCollectionOf<Element>;
     /**
      * Returns a list of elements with the given tag name belonging to the given namespace. The complete document is searched, including the root node.
@@ -13656,8 +13773,11 @@ interface Document extends Node, ARIANotifyMixin, DocumentOrShadowRoot, FontFace
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/getElementsByTagNameNS)
      */
     getElementsByTagNameNS(namespaceURI: "http://www.w3.org/1999/xhtml", localName: string): HTMLCollectionOf<HTMLElement>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/getElementsByTagNameNS) */
     getElementsByTagNameNS(namespaceURI: "http://www.w3.org/2000/svg", localName: string): HTMLCollectionOf<SVGElement>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/getElementsByTagNameNS) */
     getElementsByTagNameNS(namespaceURI: "http://www.w3.org/1998/Math/MathML", localName: string): HTMLCollectionOf<MathMLElement>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/getElementsByTagNameNS) */
     getElementsByTagNameNS(namespace: string | null, localName: string): HTMLCollectionOf<Element>;
     /**
      * The **`getSelection()`** method of the Document interface returns the Selection object associated with this document, representing the range of text selected by the user, or the current position of the caret.
@@ -13689,6 +13809,7 @@ interface Document extends Node, ARIANotifyMixin, DocumentOrShadowRoot, FontFace
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/open)
      */
     open(unused1?: string, unused2?: string): Document;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/open) */
     open(url: string | URL, name: string, features: string): WindowProxy | null;
     /**
      * The **`Document.queryCommandEnabled()`** method reports whether or not the specified editor command is enabled by the browser.
@@ -13779,6 +13900,7 @@ interface DocumentFragment extends Node, NonElementParentNode, ParentNode {
     getElementById(elementId: string): HTMLElement | null;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent) */
     get textContent(): string;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent) */
     set textContent(value: string | null);
 }
 
@@ -14324,8 +14446,11 @@ interface Element extends Node, ARIAMixin, ARIANotifyMixin, Animatable, ChildNod
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/closest)
      */
     closest<K extends keyof HTMLElementTagNameMap>(selector: K): HTMLElementTagNameMap[K] | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/closest) */
     closest<K extends keyof SVGElementTagNameMap>(selector: K): SVGElementTagNameMap[K] | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/closest) */
     closest<K extends keyof MathMLElementTagNameMap>(selector: K): MathMLElementTagNameMap[K] | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/closest) */
     closest<E extends Element = Element>(selectors: string): E | null;
     /**
      * The **`computedStyleMap()`** method of the Element interface returns a StylePropertyMapReadOnly interface which provides a read-only representation of a CSS declaration block that is an alternative to CSSStyleDeclaration.
@@ -14387,10 +14512,17 @@ interface Element extends Node, ARIAMixin, ARIANotifyMixin, Animatable, ChildNod
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getElementsByTagName)
      */
     getElementsByTagName<K extends keyof HTMLElementTagNameMap>(qualifiedName: K): HTMLCollectionOf<HTMLElementTagNameMap[K]>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getElementsByTagName) */
     getElementsByTagName<K extends keyof SVGElementTagNameMap>(qualifiedName: K): HTMLCollectionOf<SVGElementTagNameMap[K]>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getElementsByTagName) */
     getElementsByTagName<K extends keyof MathMLElementTagNameMap>(qualifiedName: K): HTMLCollectionOf<MathMLElementTagNameMap[K]>;
-    /** @deprecated */
+    /**
+     * @deprecated
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getElementsByTagName)
+     */
     getElementsByTagName<K extends keyof HTMLElementDeprecatedTagNameMap>(qualifiedName: K): HTMLCollectionOf<HTMLElementDeprecatedTagNameMap[K]>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getElementsByTagName) */
     getElementsByTagName(qualifiedName: string): HTMLCollectionOf<Element>;
     /**
      * The **`Element.getElementsByTagNameNS()`** method returns a live HTMLCollection of elements with the given tag name belonging to the given namespace. It is similar to Document.getElementsByTagNameNS, except that its search is restricted to descendants of the specified element.
@@ -14398,8 +14530,11 @@ interface Element extends Node, ARIAMixin, ARIANotifyMixin, Animatable, ChildNod
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getElementsByTagNameNS)
      */
     getElementsByTagNameNS(namespaceURI: "http://www.w3.org/1999/xhtml", localName: string): HTMLCollectionOf<HTMLElement>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getElementsByTagNameNS) */
     getElementsByTagNameNS(namespaceURI: "http://www.w3.org/2000/svg", localName: string): HTMLCollectionOf<SVGElement>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getElementsByTagNameNS) */
     getElementsByTagNameNS(namespaceURI: "http://www.w3.org/1998/Math/MathML", localName: string): HTMLCollectionOf<MathMLElement>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getElementsByTagNameNS) */
     getElementsByTagNameNS(namespace: string | null, localName: string): HTMLCollectionOf<Element>;
     /**
      * The **`getHTML()`** method of the Element interface is used to serialize an element's DOM to an HTML string.
@@ -14455,8 +14590,11 @@ interface Element extends Node, ARIAMixin, ARIANotifyMixin, Animatable, ChildNod
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/matches)
      */
     matches<K extends keyof HTMLElementTagNameMap>(selectors: K): this is HTMLElementTagNameMap[K];
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/matches) */
     matches<K extends keyof SVGElementTagNameMap>(selectors: K): this is SVGElementTagNameMap[K];
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/matches) */
     matches<K extends keyof MathMLElementTagNameMap>(selectors: K): this is MathMLElementTagNameMap[K];
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/matches) */
     matches(selectors: string): boolean;
     /**
      * The **`releasePointerCapture()`** method of the Element interface releases (stops) pointer capture that was previously set for a specific (PointerEvent) pointer.
@@ -14500,6 +14638,7 @@ interface Element extends Node, ARIAMixin, ARIANotifyMixin, Animatable, ChildNod
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/scroll)
      */
     scroll(options?: ScrollToOptions): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/scroll) */
     scroll(x: number, y: number): void;
     /**
      * The **`scrollBy()`** method of the Element interface scrolls an element by the given amount.
@@ -14507,6 +14646,7 @@ interface Element extends Node, ARIAMixin, ARIANotifyMixin, Animatable, ChildNod
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/scrollBy)
      */
     scrollBy(options?: ScrollToOptions): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/scrollBy) */
     scrollBy(x: number, y: number): void;
     /**
      * The **`scrollIntoView()`** method of the Element interface scrolls the element's ancestor containers such that the element on which scrollIntoView() is called is visible to the user.
@@ -14520,6 +14660,7 @@ interface Element extends Node, ARIAMixin, ARIANotifyMixin, Animatable, ChildNod
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/scrollTo)
      */
     scrollTo(options?: ScrollToOptions): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/scrollTo) */
     scrollTo(x: number, y: number): void;
     /**
      * The **`setAttribute()`** method of the Element interface sets the value of an attribute on the specified element. If the attribute already exists, the value is updated; otherwise a new attribute is added with the specified name and value.
@@ -14577,6 +14718,7 @@ interface Element extends Node, ARIAMixin, ARIANotifyMixin, Animatable, ChildNod
     webkitMatchesSelector(selectors: string): boolean;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent) */
     get textContent(): string;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent) */
     set textContent(value: string | null);
     addEventListener<K extends keyof ElementEventMap>(type: K, listener: (this: Element, ev: ElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
     addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
@@ -15712,7 +15854,9 @@ interface FormData {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/FormData/append)
      */
     append(name: string, value: string | Blob): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/FormData/append) */
     append(name: string, value: string): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/FormData/append) */
     append(name: string, blobValue: Blob, filename?: string): void;
     /**
      * The **`delete()`** method of the FormData interface deletes a key and its value(s) from a FormData object.
@@ -15744,7 +15888,9 @@ interface FormData {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/FormData/set)
      */
     set(name: string, value: string | Blob): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/FormData/set) */
     set(name: string, value: string): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/FormData/set) */
     set(name: string, blobValue: Blob, filename?: string): void;
     forEach(callbackfn: (value: FormDataEntryValue, key: string, parent: FormData) => void, thisArg?: any): void;
 }
@@ -15943,6 +16089,7 @@ declare var GPUBindGroupLayout: {
 interface GPUBindingCommandsMixin {
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/GPUComputePassEncoder/setBindGroup) */
     setBindGroup(index: GPUIndex32, bindGroup: GPUBindGroup | null, dynamicOffsets?: GPUBufferDynamicOffset[]): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/GPUComputePassEncoder/setBindGroup) */
     setBindGroup(index: GPUIndex32, bindGroup: GPUBindGroup | null, dynamicOffsetsData: Uint32Array<ArrayBufferLike>, dynamicOffsetsDataStart: GPUSize64, dynamicOffsetsDataLength: GPUSize32): void;
 }
 
@@ -16091,6 +16238,7 @@ interface GPUCommandEncoder extends GPUDebugCommandsMixin, GPUObjectBase {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/GPUCommandEncoder/copyBufferToBuffer)
      */
     copyBufferToBuffer(source: GPUBuffer, destination: GPUBuffer, size?: GPUSize64): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/GPUCommandEncoder/copyBufferToBuffer) */
     copyBufferToBuffer(source: GPUBuffer, sourceOffset: GPUSize64, destination: GPUBuffer, destinationOffset: GPUSize64, size?: GPUSize64): void;
     /**
      * The **`copyBufferToTexture()`** method of the GPUCommandEncoder interface encodes a command that copies data from a GPUBuffer to a GPUTexture.
@@ -18098,10 +18246,15 @@ interface HTMLCanvasElement extends HTMLElement {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLCanvasElement/getContext)
      */
     getContext(contextId: "2d", options?: CanvasRenderingContext2DSettings): CanvasRenderingContext2D | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLCanvasElement/getContext) */
     getContext(contextId: "bitmaprenderer", options?: ImageBitmapRenderingContextSettings): ImageBitmapRenderingContext | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLCanvasElement/getContext) */
     getContext(contextId: "webgl", options?: WebGLContextAttributes): WebGLRenderingContext | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLCanvasElement/getContext) */
     getContext(contextId: "webgl2", options?: WebGLContextAttributes): WebGL2RenderingContext | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLCanvasElement/getContext) */
     getContext(contextId: "webgpu"): GPUCanvasContext | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLCanvasElement/getContext) */
     getContext(contextId: string, options?: any): RenderingContext | null;
     /**
      * The **`HTMLCanvasElement.toBlob()`** method creates a Blob object representing the image contained in the canvas. This file may be cached on the disk or stored in memory at the discretion of the user agent.
@@ -19650,6 +19803,7 @@ interface HTMLInputElement extends HTMLElement, PopoverTargetAttributes {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLInputElement/setRangeText)
      */
     setRangeText(replacement: string): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLInputElement/setRangeText) */
     setRangeText(replacement: string, start: number, end: number, selectionMode?: SelectionMode): void;
     /**
      * The **`setSelectionRange()`** method of the HTMLInputElement interface sets the start and end positions of the current text selection in an <input> element. This updates the selection state immediately, though the visual highlight only appears when the element is focused.
@@ -21222,6 +21376,7 @@ interface HTMLSelectElement extends HTMLElement {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLSelectElement/remove)
      */
     remove(): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLSelectElement/remove) */
     remove(index: number): void;
     /**
      * The **`reportValidity()`** method of the HTMLSelectElement interface performs the same validity checking steps as the checkValidity() method. In addition, if the invalid event is not canceled, the browser displays the problem to the user.
@@ -22172,6 +22327,7 @@ interface HTMLTextAreaElement extends HTMLElement {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTextAreaElement/setRangeText)
      */
     setRangeText(replacement: string): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTextAreaElement/setRangeText) */
     setRangeText(replacement: string, start: number, end: number, selectionMode?: SelectionMode): void;
     /**
      * The **`setSelectionRange()`** method of the HTMLTextAreaElement interface sets the start and end positions of the current text selection in a <textarea> element.
@@ -24246,6 +24402,7 @@ interface LockManager {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/LockManager/request)
      */
     request<T>(name: string, callback: LockGrantedCallback<T>): Promise<Awaited<T>>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/LockManager/request) */
     request<T>(name: string, options: LockOptions, callback: LockGrantedCallback<T>): Promise<Awaited<T>>;
 }
 
@@ -25682,6 +25839,7 @@ interface MessagePort extends EventTarget, MessageEventTarget<MessagePort> {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/MessagePort/postMessage)
      */
     postMessage(message: any, transfer: Transferable[]): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/MessagePort/postMessage) */
     postMessage(message: any, options?: StructuredSerializeOptions): void;
     /**
      * The **`start()`** method of the MessagePort interface starts the sending of messages queued on the port. This method is only needed when using EventTarget.addEventListener; it is implied when using onmessage.
@@ -27544,10 +27702,15 @@ interface OffscreenCanvas extends EventTarget {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/OffscreenCanvas/getContext)
      */
     getContext(contextId: "2d", options?: any): OffscreenCanvasRenderingContext2D | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/OffscreenCanvas/getContext) */
     getContext(contextId: "bitmaprenderer", options?: any): ImageBitmapRenderingContext | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/OffscreenCanvas/getContext) */
     getContext(contextId: "webgl", options?: any): WebGLRenderingContext | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/OffscreenCanvas/getContext) */
     getContext(contextId: "webgl2", options?: any): WebGL2RenderingContext | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/OffscreenCanvas/getContext) */
     getContext(contextId: "webgpu"): GPUCanvasContext | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/OffscreenCanvas/getContext) */
     getContext(contextId: OffscreenRenderingContextId, options?: any): OffscreenRenderingContext | null;
     /**
      * The **`transferToImageBitmap()`** method of the OffscreenCanvas interface creates an ImageBitmap object from the most recently rendered image of the OffscreenCanvas. The image in the OffscreenCanvas is replaced with a new blank image for subsequent rendering.
@@ -27883,10 +28046,17 @@ interface ParentNode extends Node {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/querySelector)
      */
     querySelector<K extends keyof HTMLElementTagNameMap>(selectors: K): HTMLElementTagNameMap[K] | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/querySelector) */
     querySelector<K extends keyof SVGElementTagNameMap>(selectors: K): SVGElementTagNameMap[K] | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/querySelector) */
     querySelector<K extends keyof MathMLElementTagNameMap>(selectors: K): MathMLElementTagNameMap[K] | null;
-    /** @deprecated */
+    /**
+     * @deprecated
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/querySelector)
+     */
     querySelector<K extends keyof HTMLElementDeprecatedTagNameMap>(selectors: K): HTMLElementDeprecatedTagNameMap[K] | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/querySelector) */
     querySelector<E extends Element = Element>(selectors: string): E | null;
     /**
      * The Document method **`querySelectorAll()`** returns a static (not live) NodeList representing a list of the document's elements that match the specified group of selectors.
@@ -27894,10 +28064,17 @@ interface ParentNode extends Node {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/querySelectorAll)
      */
     querySelectorAll<K extends keyof HTMLElementTagNameMap>(selectors: K): NodeListOf<HTMLElementTagNameMap[K]>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/querySelectorAll) */
     querySelectorAll<K extends keyof SVGElementTagNameMap>(selectors: K): NodeListOf<SVGElementTagNameMap[K]>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/querySelectorAll) */
     querySelectorAll<K extends keyof MathMLElementTagNameMap>(selectors: K): NodeListOf<MathMLElementTagNameMap[K]>;
-    /** @deprecated */
+    /**
+     * @deprecated
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/querySelectorAll)
+     */
     querySelectorAll<K extends keyof HTMLElementDeprecatedTagNameMap>(selectors: K): NodeListOf<HTMLElementDeprecatedTagNameMap[K]>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/querySelectorAll) */
     querySelectorAll<E extends Element = Element>(selectors: string): NodeListOf<E>;
     /**
      * The **`Document.replaceChildren()`** method replaces the existing children of a Document with a specified new set of children.
@@ -28298,8 +28475,11 @@ interface Performance extends EventTarget {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Performance/getEntriesByName)
      */
     getEntriesByName(name: string, type: "mark"): PerformanceMark[];
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Performance/getEntriesByName) */
     getEntriesByName(name: string, type: "measure"): PerformanceMeasure[];
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Performance/getEntriesByName) */
     getEntriesByName(name: string, type: "resource"): PerformanceResourceTiming[];
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Performance/getEntriesByName) */
     getEntriesByName(name: string, type?: string): PerformanceEntryList;
     /**
      * The **`getEntriesByType()`** method returns an array of PerformanceEntry objects currently present in the performance timeline for a given type.
@@ -28307,8 +28487,11 @@ interface Performance extends EventTarget {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Performance/getEntriesByType)
      */
     getEntriesByType(type: "mark"): PerformanceMark[];
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Performance/getEntriesByType) */
     getEntriesByType(type: "measure"): PerformanceMeasure[];
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Performance/getEntriesByType) */
     getEntriesByType(type: "resource"): PerformanceResourceTiming[];
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Performance/getEntriesByType) */
     getEntriesByType(type: string): PerformanceEntryList;
     /**
      * The **`mark()`** method creates a named PerformanceMark object representing a high resolution timestamp marker in the browser's performance timeline.
@@ -28659,8 +28842,11 @@ interface PerformanceObserverEntryList {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceObserverEntryList/getEntriesByName)
      */
     getEntriesByName(name: string, type: "mark"): PerformanceMark[];
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceObserverEntryList/getEntriesByName) */
     getEntriesByName(name: string, type: "measure"): PerformanceMeasure[];
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceObserverEntryList/getEntriesByName) */
     getEntriesByName(name: string, type: "resource"): PerformanceResourceTiming[];
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceObserverEntryList/getEntriesByName) */
     getEntriesByName(name: string, type?: string): PerformanceEntryList;
     /**
      * The **`getEntriesByType()`** method of the PerformanceObserverEntryList returns a list of explicitly observed performance entry objects for a given performance entry type. The list's members are determined by the set of entry types specified in the call to the observe() method. The list is available in the observer's callback function (as the first parameter in the callback).
@@ -28668,8 +28854,11 @@ interface PerformanceObserverEntryList {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceObserverEntryList/getEntriesByType)
      */
     getEntriesByType(type: "mark"): PerformanceMark[];
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceObserverEntryList/getEntriesByType) */
     getEntriesByType(type: "measure"): PerformanceMeasure[];
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceObserverEntryList/getEntriesByType) */
     getEntriesByType(type: "resource"): PerformanceResourceTiming[];
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceObserverEntryList/getEntriesByType) */
     getEntriesByType(type: string): PerformanceEntryList;
 }
 
@@ -29872,8 +30061,11 @@ interface RTCDataChannel extends EventTarget {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/send)
      */
     send(data: string): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/send) */
     send(data: Blob): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/send) */
     send(data: ArrayBuffer): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/send) */
     send(data: ArrayBufferView<ArrayBuffer>): void;
     addEventListener<K extends keyof RTCDataChannelEventMap>(type: K, listener: (this: RTCDataChannel, ev: RTCDataChannelEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
     addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
@@ -30369,7 +30561,11 @@ interface RTCPeerConnection extends EventTarget {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/addIceCandidate)
      */
     addIceCandidate(candidate?: RTCIceCandidateInit | null): Promise<void>;
-    /** @deprecated */
+    /**
+     * @deprecated
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/addIceCandidate)
+     */
     addIceCandidate(candidate: RTCIceCandidateInit | null, successCallback: VoidFunction, failureCallback: RTCPeerConnectionErrorCallback): Promise<void>;
     /**
      * The **`addTrack()`** method of the RTCPeerConnection interface adds a new media track to the set of tracks which will be transmitted to the other peer.
@@ -30395,7 +30591,11 @@ interface RTCPeerConnection extends EventTarget {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/createAnswer)
      */
     createAnswer(options?: RTCAnswerOptions): Promise<RTCSessionDescriptionInit>;
-    /** @deprecated */
+    /**
+     * @deprecated
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/createAnswer)
+     */
     createAnswer(successCallback: RTCSessionDescriptionCallback, failureCallback: RTCPeerConnectionErrorCallback): Promise<void>;
     /**
      * The **`createDataChannel()`** method of the RTCPeerConnection interface creates a new channel linked with the remote peer, over which any kind of data may be transmitted. This can be useful for back-channel content, such as images, file transfer, text chat, game update packets, and so forth.
@@ -30409,7 +30609,11 @@ interface RTCPeerConnection extends EventTarget {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/createOffer)
      */
     createOffer(options?: RTCOfferOptions): Promise<RTCSessionDescriptionInit>;
-    /** @deprecated */
+    /**
+     * @deprecated
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/createOffer)
+     */
     createOffer(successCallback: RTCSessionDescriptionCallback, failureCallback: RTCPeerConnectionErrorCallback, options?: RTCOfferOptions): Promise<void>;
     /**
      * The **`getConfiguration()`** method of the RTCPeerConnection interface returns an object which indicates the current configuration of the RTCPeerConnection on which the method is called.
@@ -30465,7 +30669,11 @@ interface RTCPeerConnection extends EventTarget {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/setLocalDescription)
      */
     setLocalDescription(description?: RTCLocalSessionDescriptionInit): Promise<void>;
-    /** @deprecated */
+    /**
+     * @deprecated
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/setLocalDescription)
+     */
     setLocalDescription(description: RTCLocalSessionDescriptionInit, successCallback: VoidFunction, failureCallback: RTCPeerConnectionErrorCallback): Promise<void>;
     /**
      * The **`setRemoteDescription()`** method of the RTCPeerConnection interface sets the specified session description as the remote peer's current offer or answer. The description specifies the properties of the remote end of the connection, including the media format. The method takes a single parameter—the session description—and it returns a Promise which is fulfilled once the description has been changed, asynchronously.
@@ -30473,7 +30681,11 @@ interface RTCPeerConnection extends EventTarget {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/setRemoteDescription)
      */
     setRemoteDescription(description: RTCSessionDescriptionInit): Promise<void>;
-    /** @deprecated */
+    /**
+     * @deprecated
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/setRemoteDescription)
+     */
     setRemoteDescription(description: RTCSessionDescriptionInit, successCallback: VoidFunction, failureCallback: RTCPeerConnectionErrorCallback): Promise<void>;
     addEventListener<K extends keyof RTCPeerConnectionEventMap>(type: K, listener: (this: RTCPeerConnection, ev: RTCPeerConnectionEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
     addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
@@ -31144,7 +31356,9 @@ interface ReadableStream<R = any> {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ReadableStream/getReader)
      */
     getReader(options: { mode: "byob" }): ReadableStreamBYOBReader;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/ReadableStream/getReader) */
     getReader(): ReadableStreamDefaultReader<R>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/ReadableStream/getReader) */
     getReader(options?: ReadableStreamGetReaderOptions): ReadableStreamReader<R>;
     /**
      * The **`pipeThrough()`** method of the ReadableStream interface provides a chainable way of piping the current stream through a transform stream or any other writable/readable pair.
@@ -36101,6 +36315,7 @@ interface ServiceWorker extends EventTarget, AbstractWorker {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/ServiceWorker/postMessage)
      */
     postMessage(message: any, transfer: Transferable[]): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/ServiceWorker/postMessage) */
     postMessage(message: any, options?: StructuredSerializeOptions): void;
     addEventListener<K extends keyof ServiceWorkerEventMap>(type: K, listener: (this: ServiceWorker, ev: ServiceWorkerEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
     addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
@@ -36674,6 +36889,7 @@ interface SpeechRecognition extends EventTarget {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/start)
      */
     start(): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/start) */
     start(audioTrack: MediaStreamTrack): void;
     /**
      * The **`stop()`** method of the Web Speech API stops the speech recognition service from listening for incoming audio and attempts to return a SpeechRecognitionResult based on the results captured so far.
@@ -37510,7 +37726,9 @@ interface SubtleCrypto {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/exportKey)
      */
     exportKey(format: "jwk", key: CryptoKey): Promise<JsonWebKey>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/exportKey) */
     exportKey(format: Exclude<KeyFormat, "jwk">, key: CryptoKey): Promise<ArrayBuffer>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/exportKey) */
     exportKey(format: KeyFormat, key: CryptoKey): Promise<ArrayBuffer | JsonWebKey>;
     /**
      * The **`generateKey()`** method of the SubtleCrypto interface is used to generate a new key (for symmetric algorithms) or key pair (for public-key algorithms).
@@ -37518,9 +37736,13 @@ interface SubtleCrypto {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/generateKey)
      */
     generateKey(algorithm: "Ed25519" | { name: "Ed25519" }, extractable: boolean, keyUsages: ReadonlyArray<"sign" | "verify">): Promise<CryptoKeyPair>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/generateKey) */
     generateKey(algorithm: "X25519" | { name: "X25519" }, extractable: boolean, keyUsages: ReadonlyArray<"deriveBits" | "deriveKey">): Promise<CryptoKeyPair>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/generateKey) */
     generateKey(algorithm: RsaHashedKeyGenParams | EcKeyGenParams, extractable: boolean, keyUsages: ReadonlyArray<KeyUsage>): Promise<CryptoKeyPair>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/generateKey) */
     generateKey(algorithm: AesKeyGenParams | HmacKeyGenParams | Pbkdf2Params, extractable: boolean, keyUsages: ReadonlyArray<KeyUsage>): Promise<CryptoKey>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/generateKey) */
     generateKey(algorithm: AlgorithmIdentifier, extractable: boolean, keyUsages: KeyUsage[]): Promise<CryptoKeyPair | CryptoKey>;
     /**
      * The **`importKey()`** method of the SubtleCrypto interface imports a key: that is, it takes as input a key in an external, portable format and gives you a CryptoKey object that you can use in the Web Crypto API.
@@ -37528,6 +37750,7 @@ interface SubtleCrypto {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
      */
     importKey(format: "jwk", keyData: JsonWebKey, algorithm: AlgorithmIdentifier | RsaHashedImportParams | EcKeyImportParams | HmacImportParams | AesKeyAlgorithm, extractable: boolean, keyUsages: ReadonlyArray<KeyUsage>): Promise<CryptoKey>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey) */
     importKey(format: Exclude<KeyFormat, "jwk">, keyData: BufferSource, algorithm: AlgorithmIdentifier | RsaHashedImportParams | EcKeyImportParams | HmacImportParams | AesKeyAlgorithm, extractable: boolean, keyUsages: KeyUsage[]): Promise<CryptoKey>;
     /**
      * The **`sign()`** method of the SubtleCrypto interface generates a digital signature.
@@ -40495,9 +40718,11 @@ interface WebGL2RenderingContextBase {
     clientWaitSync(sync: WebGLSync, flags: GLbitfield, timeout: GLuint64): GLenum;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/compressedTexImage3D) */
     compressedTexImage3D(target: GLenum, level: GLint, internalformat: GLenum, width: GLsizei, height: GLsizei, depth: GLsizei, border: GLint, imageSize: GLsizei, offset: GLintptr): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/compressedTexImage3D) */
     compressedTexImage3D(target: GLenum, level: GLint, internalformat: GLenum, width: GLsizei, height: GLsizei, depth: GLsizei, border: GLint, srcData: ArrayBufferView<ArrayBufferLike>, srcOffset?: number, srcLengthOverride?: GLuint): void;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/compressedTexSubImage3D) */
     compressedTexSubImage3D(target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, zoffset: GLint, width: GLsizei, height: GLsizei, depth: GLsizei, format: GLenum, imageSize: GLsizei, offset: GLintptr): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/compressedTexSubImage3D) */
     compressedTexSubImage3D(target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, zoffset: GLint, width: GLsizei, height: GLsizei, depth: GLsizei, format: GLenum, srcData: ArrayBufferView<ArrayBufferLike>, srcOffset?: number, srcLengthOverride?: GLuint): void;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/copyBufferSubData) */
     copyBufferSubData(readTarget: GLenum, writeTarget: GLenum, readOffset: GLintptr, writeOffset: GLintptr, size: GLsizeiptr): void;
@@ -40593,8 +40818,11 @@ interface WebGL2RenderingContextBase {
     samplerParameteri(sampler: WebGLSampler, pname: GLenum, param: GLint): void;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/texImage3D) */
     texImage3D(target: GLenum, level: GLint, internalformat: GLint, width: GLsizei, height: GLsizei, depth: GLsizei, border: GLint, format: GLenum, type: GLenum, pboOffset: GLintptr): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/texImage3D) */
     texImage3D(target: GLenum, level: GLint, internalformat: GLint, width: GLsizei, height: GLsizei, depth: GLsizei, border: GLint, format: GLenum, type: GLenum, source: TexImageSource): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/texImage3D) */
     texImage3D(target: GLenum, level: GLint, internalformat: GLint, width: GLsizei, height: GLsizei, depth: GLsizei, border: GLint, format: GLenum, type: GLenum, srcData: ArrayBufferView<ArrayBufferLike> | null): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/texImage3D) */
     texImage3D(target: GLenum, level: GLint, internalformat: GLint, width: GLsizei, height: GLsizei, depth: GLsizei, border: GLint, format: GLenum, type: GLenum, srcData: ArrayBufferView<ArrayBufferLike>, srcOffset: number): void;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/texStorage2D) */
     texStorage2D(target: GLenum, levels: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei): void;
@@ -40602,7 +40830,9 @@ interface WebGL2RenderingContextBase {
     texStorage3D(target: GLenum, levels: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei, depth: GLsizei): void;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/texSubImage3D) */
     texSubImage3D(target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, zoffset: GLint, width: GLsizei, height: GLsizei, depth: GLsizei, format: GLenum, type: GLenum, pboOffset: GLintptr): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/texSubImage3D) */
     texSubImage3D(target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, zoffset: GLint, width: GLsizei, height: GLsizei, depth: GLsizei, format: GLenum, type: GLenum, source: TexImageSource): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/texSubImage3D) */
     texSubImage3D(target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, zoffset: GLint, width: GLsizei, height: GLsizei, depth: GLsizei, format: GLenum, type: GLenum, srcData: ArrayBufferView<ArrayBufferLike> | null, srcOffset?: number): void;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/transformFeedbackVaryings) */
     transformFeedbackVaryings(program: WebGLProgram, varyings: string[], bufferMode: GLenum): void;
@@ -40917,32 +41147,47 @@ interface WebGL2RenderingContextBase {
 interface WebGL2RenderingContextOverloads {
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/bufferData) */
     bufferData(target: GLenum, size: GLsizeiptr, usage: GLenum): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/bufferData) */
     bufferData(target: GLenum, srcData: AllowSharedBufferSource | null, usage: GLenum): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/bufferData) */
     bufferData(target: GLenum, srcData: ArrayBufferView<ArrayBufferLike>, usage: GLenum, srcOffset: number, length?: GLuint): void;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/bufferSubData) */
     bufferSubData(target: GLenum, dstByteOffset: GLintptr, srcData: AllowSharedBufferSource): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/bufferSubData) */
     bufferSubData(target: GLenum, dstByteOffset: GLintptr, srcData: ArrayBufferView<ArrayBufferLike>, srcOffset: number, length?: GLuint): void;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/compressedTexImage2D) */
     compressedTexImage2D(target: GLenum, level: GLint, internalformat: GLenum, width: GLsizei, height: GLsizei, border: GLint, imageSize: GLsizei, offset: GLintptr): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/compressedTexImage2D) */
     compressedTexImage2D(target: GLenum, level: GLint, internalformat: GLenum, width: GLsizei, height: GLsizei, border: GLint, srcData: ArrayBufferView<ArrayBufferLike>, srcOffset?: number, srcLengthOverride?: GLuint): void;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/compressedTexSubImage2D) */
     compressedTexSubImage2D(target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, width: GLsizei, height: GLsizei, format: GLenum, imageSize: GLsizei, offset: GLintptr): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/compressedTexSubImage2D) */
     compressedTexSubImage2D(target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, width: GLsizei, height: GLsizei, format: GLenum, srcData: ArrayBufferView<ArrayBufferLike>, srcOffset?: number, srcLengthOverride?: GLuint): void;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/readPixels) */
     readPixels(x: GLint, y: GLint, width: GLsizei, height: GLsizei, format: GLenum, type: GLenum, dstData: ArrayBufferView<ArrayBufferLike> | null): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/readPixels) */
     readPixels(x: GLint, y: GLint, width: GLsizei, height: GLsizei, format: GLenum, type: GLenum, offset: GLintptr): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/readPixels) */
     readPixels(x: GLint, y: GLint, width: GLsizei, height: GLsizei, format: GLenum, type: GLenum, dstData: ArrayBufferView<ArrayBufferLike>, dstOffset: number): void;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/texImage2D) */
     texImage2D(target: GLenum, level: GLint, internalformat: GLint, width: GLsizei, height: GLsizei, border: GLint, format: GLenum, type: GLenum, pixels: ArrayBufferView<ArrayBufferLike> | null): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/texImage2D) */
     texImage2D(target: GLenum, level: GLint, internalformat: GLint, format: GLenum, type: GLenum, source: TexImageSource): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/texImage2D) */
     texImage2D(target: GLenum, level: GLint, internalformat: GLint, width: GLsizei, height: GLsizei, border: GLint, format: GLenum, type: GLenum, pboOffset: GLintptr): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/texImage2D) */
     texImage2D(target: GLenum, level: GLint, internalformat: GLint, width: GLsizei, height: GLsizei, border: GLint, format: GLenum, type: GLenum, source: TexImageSource): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/texImage2D) */
     texImage2D(target: GLenum, level: GLint, internalformat: GLint, width: GLsizei, height: GLsizei, border: GLint, format: GLenum, type: GLenum, srcData: ArrayBufferView<ArrayBufferLike>, srcOffset: number): void;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/texSubImage2D) */
     texSubImage2D(target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, width: GLsizei, height: GLsizei, format: GLenum, type: GLenum, pixels: ArrayBufferView<ArrayBufferLike> | null): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/texSubImage2D) */
     texSubImage2D(target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, format: GLenum, type: GLenum, source: TexImageSource): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/texSubImage2D) */
     texSubImage2D(target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, width: GLsizei, height: GLsizei, format: GLenum, type: GLenum, pboOffset: GLintptr): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/texSubImage2D) */
     texSubImage2D(target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, width: GLsizei, height: GLsizei, format: GLenum, type: GLenum, source: TexImageSource): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/texSubImage2D) */
     texSubImage2D(target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, width: GLsizei, height: GLsizei, format: GLenum, type: GLenum, srcData: ArrayBufferView<ArrayBufferLike>, srcOffset: number): void;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/uniform) */
     uniform1fv(location: WebGLUniformLocation | null, data: Float32List, srcOffset?: number, srcLength?: GLuint): void;
@@ -41520,39 +41765,73 @@ interface WebGLRenderingContextBase {
     getError(): GLenum;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(name: string): any;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "ANGLE_instanced_arrays"): ANGLE_instanced_arrays | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "EXT_blend_minmax"): EXT_blend_minmax | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "EXT_color_buffer_float"): EXT_color_buffer_float | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "EXT_color_buffer_half_float"): EXT_color_buffer_half_float | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "EXT_float_blend"): EXT_float_blend | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "EXT_frag_depth"): EXT_frag_depth | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "EXT_sRGB"): EXT_sRGB | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "EXT_shader_texture_lod"): EXT_shader_texture_lod | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "EXT_texture_compression_bptc"): EXT_texture_compression_bptc | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "EXT_texture_compression_rgtc"): EXT_texture_compression_rgtc | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "EXT_texture_filter_anisotropic"): EXT_texture_filter_anisotropic | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "KHR_parallel_shader_compile"): KHR_parallel_shader_compile | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "OES_element_index_uint"): OES_element_index_uint | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "OES_fbo_render_mipmap"): OES_fbo_render_mipmap | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "OES_standard_derivatives"): OES_standard_derivatives | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "OES_texture_float"): OES_texture_float | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "OES_texture_float_linear"): OES_texture_float_linear | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "OES_texture_half_float"): OES_texture_half_float | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "OES_texture_half_float_linear"): OES_texture_half_float_linear | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "OES_vertex_array_object"): OES_vertex_array_object | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "OVR_multiview2"): OVR_multiview2 | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "WEBGL_color_buffer_float"): WEBGL_color_buffer_float | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "WEBGL_compressed_texture_astc"): WEBGL_compressed_texture_astc | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "WEBGL_compressed_texture_etc"): WEBGL_compressed_texture_etc | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "WEBGL_compressed_texture_etc1"): WEBGL_compressed_texture_etc1 | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "WEBGL_compressed_texture_pvrtc"): WEBGL_compressed_texture_pvrtc | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "WEBGL_compressed_texture_s3tc"): WEBGL_compressed_texture_s3tc | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "WEBGL_compressed_texture_s3tc_srgb"): WEBGL_compressed_texture_s3tc_srgb | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "WEBGL_debug_renderer_info"): WEBGL_debug_renderer_info | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "WEBGL_debug_shaders"): WEBGL_debug_shaders | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "WEBGL_depth_texture"): WEBGL_depth_texture | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "WEBGL_draw_buffers"): WEBGL_draw_buffers | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "WEBGL_lose_context"): WEBGL_lose_context | null;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getExtension) */
     getExtension(extensionName: "WEBGL_multi_draw"): WEBGL_multi_draw | null;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/getFramebufferAttachmentParameter) */
     getFramebufferAttachmentParameter(target: GLenum, attachment: GLenum, pname: GLenum): any;
@@ -41976,6 +42255,7 @@ interface WebGLRenderingContextBase {
 interface WebGLRenderingContextOverloads {
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/bufferData) */
     bufferData(target: GLenum, size: GLsizeiptr, usage: GLenum): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/bufferData) */
     bufferData(target: GLenum, data: AllowSharedBufferSource | null, usage: GLenum): void;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/bufferSubData) */
     bufferSubData(target: GLenum, offset: GLintptr, data: AllowSharedBufferSource): void;
@@ -41987,9 +42267,11 @@ interface WebGLRenderingContextOverloads {
     readPixels(x: GLint, y: GLint, width: GLsizei, height: GLsizei, format: GLenum, type: GLenum, pixels: ArrayBufferView<ArrayBufferLike> | null): void;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/texImage2D) */
     texImage2D(target: GLenum, level: GLint, internalformat: GLint, width: GLsizei, height: GLsizei, border: GLint, format: GLenum, type: GLenum, pixels: ArrayBufferView<ArrayBufferLike> | null): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/texImage2D) */
     texImage2D(target: GLenum, level: GLint, internalformat: GLint, format: GLenum, type: GLenum, source: TexImageSource): void;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/texSubImage2D) */
     texSubImage2D(target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, width: GLsizei, height: GLsizei, format: GLenum, type: GLenum, pixels: ArrayBufferView<ArrayBufferLike> | null): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/texSubImage2D) */
     texSubImage2D(target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, format: GLenum, type: GLenum, source: TexImageSource): void;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/uniform) */
     uniform1fv(location: WebGLUniformLocation | null, v: Float32List): void;
@@ -42993,6 +43275,7 @@ interface Window extends EventTarget, AnimationFrameProvider, GlobalEventHandler
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/postMessage)
      */
     postMessage(message: any, targetOrigin: string, transfer?: Transferable[]): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/postMessage) */
     postMessage(message: any, options?: WindowPostMessageOptions): void;
     /**
      * Opens the **`print`** dialog to print the current document.
@@ -43037,6 +43320,7 @@ interface Window extends EventTarget, AnimationFrameProvider, GlobalEventHandler
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scroll)
      */
     scroll(options?: ScrollToOptions): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scroll) */
     scroll(x: number, y: number): void;
     /**
      * The **`scrollBy()`** method of the Window interface scrolls the document in the window by the given amount.
@@ -43044,6 +43328,7 @@ interface Window extends EventTarget, AnimationFrameProvider, GlobalEventHandler
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scrollBy)
      */
     scrollBy(options?: ScrollToOptions): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scrollBy) */
     scrollBy(x: number, y: number): void;
     /**
      * The **`scrollTo()`** method of the Window interface scrolls to a particular set of coordinates in the document.
@@ -43051,6 +43336,7 @@ interface Window extends EventTarget, AnimationFrameProvider, GlobalEventHandler
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scrollTo)
      */
     scrollTo(options?: ScrollToOptions): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scrollTo) */
     scrollTo(x: number, y: number): void;
     /**
      * The **`window.stop()`** stops further resource loading in the current browsing context, equivalent to the stop button in the browser.
@@ -43180,6 +43466,7 @@ interface WindowOrWorkerGlobalScope {
     clearTimeout(id: number | undefined): void;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/createImageBitmap) */
     createImageBitmap(image: ImageBitmapSource, options?: ImageBitmapOptions): Promise<ImageBitmap>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/createImageBitmap) */
     createImageBitmap(image: ImageBitmapSource, sx: number, sy: number, sw: number, sh: number, options?: ImageBitmapOptions): Promise<ImageBitmap>;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/fetch) */
     fetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response>;
@@ -43215,6 +43502,7 @@ interface Worker extends EventTarget, AbstractWorker, MessageEventTarget<Worker>
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Worker/postMessage)
      */
     postMessage(message: any, transfer: Transferable[]): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Worker/postMessage) */
     postMessage(message: any, options?: StructuredSerializeOptions): void;
     /**
      * The **`terminate()`** method of the Worker interface immediately terminates the Worker. This does not offer the worker an opportunity to finish its operations; it is stopped at once.
@@ -43489,6 +43777,7 @@ interface XMLHttpRequest extends XMLHttpRequestEventTarget {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/XMLHttpRequest/open)
      */
     open(method: string, url: string | URL): void;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/XMLHttpRequest/open) */
     open(method: string, url: string | URL, async: boolean, username?: string | null, password?: string | null): void;
     /**
      * The XMLHttpRequest method **`overrideMimeType()`** specifies a MIME type other than the one provided by the server to be used instead when interpreting the data being transferred in a request.
@@ -43926,6 +44215,7 @@ declare namespace CSS {
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSS/supports_static)
      */
     function supports(property: string, value: string): boolean;
+    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSS/supports_static) */
     function supports(conditionText: string): boolean;
     /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSS/factory_functions_static) */
     function svb(value: number): CSSUnitValue;
@@ -44282,6 +44572,7 @@ declare namespace WebAssembly {
     function compileStreaming(source: Response | PromiseLike<Response>, options?: WebAssemblyCompileOptions): Promise<Module>;
     /** [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/instantiate_static) */
     function instantiate(bytes: AllowSharedBufferSource, importObject?: Imports, options?: WebAssemblyCompileOptions): Promise<WebAssemblyInstantiatedSource>;
+    /** [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/instantiate_static) */
     function instantiate(moduleObject: Module, importObject?: Imports): Promise<Instance>;
     /** [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/instantiateStreaming_static) */
     function instantiateStreaming(source: Response | PromiseLike<Response>, importObject?: Imports, options?: WebAssemblyCompileOptions): Promise<WebAssemblyInstantiatedSource>;
@@ -45254,6 +45545,7 @@ declare function open(url?: string | URL, target?: string, features?: string): W
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/postMessage)
  */
 declare function postMessage(message: any, targetOrigin: string, transfer?: Transferable[]): void;
+/** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/postMessage) */
 declare function postMessage(message: any, options?: WindowPostMessageOptions): void;
 /**
  * Opens the **`print`** dialog to print the current document.
@@ -45298,6 +45590,7 @@ declare function resizeTo(width: number, height: number): void;
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scroll)
  */
 declare function scroll(options?: ScrollToOptions): void;
+/** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scroll) */
 declare function scroll(x: number, y: number): void;
 /**
  * The **`scrollBy()`** method of the Window interface scrolls the document in the window by the given amount.
@@ -45305,6 +45598,7 @@ declare function scroll(x: number, y: number): void;
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scrollBy)
  */
 declare function scrollBy(options?: ScrollToOptions): void;
+/** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scrollBy) */
 declare function scrollBy(x: number, y: number): void;
 /**
  * The **`scrollTo()`** method of the Window interface scrolls to a particular set of coordinates in the document.
@@ -45312,6 +45606,7 @@ declare function scrollBy(x: number, y: number): void;
  * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scrollTo)
  */
 declare function scrollTo(options?: ScrollToOptions): void;
+/** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scrollTo) */
 declare function scrollTo(x: number, y: number): void;
 /**
  * The **`window.stop()`** stops further resource loading in the current browsing context, equivalent to the stop button in the browser.
@@ -45632,6 +45927,7 @@ declare function clearInterval(id: number | undefined): void;
 declare function clearTimeout(id: number | undefined): void;
 /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/createImageBitmap) */
 declare function createImageBitmap(image: ImageBitmapSource, options?: ImageBitmapOptions): Promise<ImageBitmap>;
+/** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/createImageBitmap) */
 declare function createImageBitmap(image: ImageBitmapSource, sx: number, sy: number, sw: number, sh: number, options?: ImageBitmapOptions): Promise<ImageBitmap>;
 /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/fetch) */
 declare function fetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response>;
