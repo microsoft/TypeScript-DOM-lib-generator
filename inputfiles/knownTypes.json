@@ -88,6 +88,8 @@
         "ValueTypeMap"
     ],
     "Worklet": [
+        "AudioParamDescriptor",
+        "AutomationRate",
         "ValueTypeMap"
     ]
 }
